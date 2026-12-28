@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>车辆运行与维保 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="poc.css" />
+  <link rel="stylesheet" href="scenes.css" />
+</head>
+<body class="glass" data-page="vehicle">
+  <div class="mock-banner">
+    <span><strong>车辆运行与维保</strong> · 出车巡检 · 群图片自动归集 · 初标预警 · 人工确认</span>
+    <span id="clock"></span>
+  </div>
+  <div class="shell">
+    <div id="p0RailMount"></div>
+    <main class="abc single">
+      <section class="panel-b">
+        <div class="work-head">
+          <div>
+            <h1>车辆运行与维保 · 出车巡检</h1>
+            <p>车队安全巡检群里的出车照片按发送司机、车牌和当日出车自动归集，核对车头、左侧、右侧、车尾、轮胎、挡风玻璃 6 个位置，初标模糊与疑似异常并预警，由车管岗人工确认。</p>
+          </div>
+          <button type="button" class="btn phone-entry" id="btnPhonePatrol">巡检群微信</button>
+        </div>
+        <div class="monitor-card">
+          <div class="monitor-l">
+            <span class="live-dot" id="patrolLiveDot"></span>
+            <b>实时监测中</b>
+            <span id="patrolMonitor">正在连接微信群消息…</span>
+          </div>
+          <div class="monitor-r">巡检群：<b id="patrolGroup">星港物流车队安全巡检群</b></div>
+        </div>
+        <div class="muted" id="patrolMeta"></div>
+        <div class="muted" id="patrolPermNote"></div>
+        <div id="patrolDraftHost"></div>
+        <div class="panel">
+          <h3>巡检提取结果 · 按车牌 + 当日出车分组</h3>
+          <div class="muted">需拍齐 6 张：车头 / 左侧 / 右侧 / 车尾 / 轮胎 / 挡风玻璃。群消息实时自动同步，照片按发送司机与车牌自动匹配归集。</div>
+          <div id="patrolBatches"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="phone-view" id="phoneView" hidden>
+    <div class="phone-backdrop" data-phone-close></div>
+    <div class="phone-shell" role="dialog" aria-modal="true" aria-label="巡检群微信">
+      <div class="phone-frame">
+        <div class="phone-status"><span id="phoneClock">09:41</span><span>5G 86%</span></div>
+        <div class="phone-topbar"><b>微信</b><button type="button" class="phone-close" data-phone-close aria-label="关闭">×</button></div>
+        <div class="phone-screen">
+          <div class="phone-head wx"><span id="patrolGroupPhone">星港物流车队安全巡检群</span><small>车队安全巡检</small></div>
+          <div class="chat-list" id="patrolMsgs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="p0-fx.js"></script>
+  <script src="scenes.js"></script>
+</body>
+</html>

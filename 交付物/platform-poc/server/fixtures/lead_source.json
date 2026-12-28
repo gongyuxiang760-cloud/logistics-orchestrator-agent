@@ -1,0 +1,723 @@
+{
+ "scope": {
+  "regions": "华南（临海市、海港市、新宁市、百山市优先）；云南、广东、贵州",
+  "firms": "华南星联交通集团、星投集团、北辰投资、南海湾港；重点货主在此添加",
+  "cargos": "砂石骨料、水泥、钢材、港口集疏运、粮食、道路沥青、其他大宗",
+  "keywords": "运输服务采购、砂石、水泥、沥青、生产线、泊位、专用线、填海、投产",
+  "cycle": "近 15 天",
+  "push": "每日 08:30 推给市场部；只推新增和有变化的",
+  "sectors": "基础设施与工程建设、建材与砂石、钢铁与冶金、煤炭与能源、农林与食品、矿山与矿产、港口与航运、综合物流与制造业",
+  "business": "普通货物公路运输、大宗散货运输、集装箱运输、港口集疏运、工程物资运输、建材运输、煤炭及矿石运输、钢材及工业原料运输、农产品及食糖运输、仓储及装卸、多式联运、物流外包及运输服务采购"
+ },
+ "sources": [
+  {
+   "id": "P1",
+   "name": "中国政府网",
+   "column": "最新政策",
+   "kind": "国家政策",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json",
+   "note": "官方原文；日扫新发"
+  },
+  {
+   "id": "P2",
+   "name": "华南政府",
+   "column": "自治区政府文件",
+   "kind": "官方原文",
+   "mode": "auto",
+   "on": true,
+   "url": "http://www.example.gov.cn/zfwj/zzqrmzfwj_34845/",
+   "note": "自治区政府文件"
+  },
+  {
+   "id": "P3",
+   "name": "华南政府",
+   "column": "政府办公厅文件",
+   "kind": "官方原文",
+   "mode": "auto",
+   "on": true,
+   "url": "http://www.example.gov.cn/zfwj/zzqrmzfbgtwj_34828/",
+   "note": "自治区政府办公厅文件"
+  },
+  {
+   "id": "P4",
+   "name": "自治区发改委",
+   "column": "通知公告",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://fgw.example.gov.cn/zfxxgkzl/wjzx/tzgg/",
+   "note": "自治区发改委通知公告"
+  },
+  {
+   "id": "S15",
+   "name": "华南公共资源交易平台",
+   "column": "交易公告",
+   "kind": "公共资源交易",
+   "mode": "auto",
+   "on": true,
+   "url": "http://ggzy.example.gov.cn/",
+   "note": "标题级；资源处置、工程施工公告"
+  },
+  {
+   "id": "P5",
+   "name": "自治区交通运输厅",
+   "column": "新媒体信息",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://jtt.example.gov.cn/xwdt/zwxmtxx/",
+   "note": "交通运输厅新闻与试点"
+  },
+  {
+   "id": "P6",
+   "name": "自治区工业和信息化厅",
+   "column": "通知公告",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://gxt.example.gov.cn/",
+   "note": "工信厅产业与产能政策"
+  },
+  {
+   "id": "P7",
+   "name": "自治区生态环境厅",
+   "column": "公示公告",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://sthjt.example.gov.cn/",
+   "note": "生态环境厅环评与公示"
+  },
+  {
+   "id": "P8",
+   "name": "自治区自然资源厅",
+   "column": "矿业权交易公示",
+   "kind": "资源处置",
+   "mode": "auto",
+   "on": true,
+   "url": "https://dnr.example.gov.cn/zfxxgk/fdzdgknr/jysc/kyqjy/",
+   "note": "矿种与权利人线索"
+  },
+  {
+   "id": "P9",
+   "name": "国家发展改革委",
+   "column": "通知",
+   "kind": "国家政策",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/",
+   "note": "国家发改委通知"
+  },
+  {
+   "id": "P10",
+   "name": "交通运输部",
+   "column": "政务公开",
+   "kind": "国家政策",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.mot.gov.cn/",
+   "note": "交通运输部公开文件"
+  },
+  {
+   "id": "P11",
+   "name": "财政部",
+   "column": "政策发布",
+   "kind": "国家政策",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+   "note": "财政部政策发布"
+  },
+  {
+   "id": "P12",
+   "name": "中国物流与采购网",
+   "column": "行业动态",
+   "kind": "行业网站",
+   "mode": "auto",
+   "on": true,
+   "url": "http://www.chinawuliu.com.cn/",
+   "note": "中国物流与采购网；新闻只作导航"
+  },
+  {
+   "id": "S1",
+   "name": "自治区生态环境厅",
+   "column": "环评受理公示",
+   "kind": "项目审批",
+   "mode": "auto",
+   "on": true,
+   "url": "http://sthjt.example.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/hjyxslgk/",
+   "note": "受理不等于开工或已有运量"
+  },
+  {
+   "id": "S2",
+   "name": "华南交通投资集团",
+   "column": "招标采购",
+   "kind": "国企采购",
+   "mode": "auto",
+   "on": true,
+   "url": "http://example.com/channels/19.html",
+   "note": "集团内单位采购：可投标承运，不计新增外部客户"
+  },
+  {
+   "id": "S3",
+   "name": "自治区发展改革委",
+   "column": "项目核准与初设批复",
+   "kind": "项目审批",
+   "mode": "auto",
+   "on": true,
+   "url": "http://fgw.example.gov.cn/zfxxgkzl/wjzx/xmpf/",
+   "note": "批复不等于开工"
+  },
+  {
+   "id": "S4",
+   "name": "自治区工业和信息化厅",
+   "column": "通知公告",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://gxt.example.gov.cn/",
+   "note": "产能置换、技改通知"
+  },
+  {
+   "id": "S7",
+   "name": "自治区自然资源厅",
+   "column": "矿业权交易公示",
+   "kind": "资源处置",
+   "mode": "auto",
+   "on": true,
+   "url": "https://dnr.example.gov.cn/zfxxgk/fdzdgknr/jysc/kyqjy/",
+   "note": "探矿权不等于投产"
+  },
+  {
+   "id": "S8",
+   "name": "南海湾港集团（北湾港务）· 公开动态",
+   "column": "公开动态",
+   "kind": "国企采购",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.example.com/",
+   "note": "北湾港务官网公开页；详情以原文为准"
+  },
+  {
+   "id": "S9",
+   "name": "华南南海湾投资集团（北辰投资）· 公开动态",
+   "column": "公开动态",
+   "kind": "国企采购",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.example.com/",
+   "note": "北辰投资官网公开页；详情以原文为准"
+  },
+  {
+   "id": "S10",
+   "name": "华南投资集团（星投集团）· 公开动态",
+   "column": "公开动态",
+   "kind": "国企采购",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.gig.cn/",
+   "note": "星投集团官网公开页；详情以原文为准"
+  },
+  {
+   "id": "S11",
+   "name": "临海市市产业园区工作办公室",
+   "column": "投资动态",
+   "kind": "行业动态",
+   "mode": "auto",
+   "on": true,
+   "url": "http://yqb.example.gov.cn/tzdt/",
+   "note": "临海市园区办；新闻只作导航，须找回原件"
+  },
+  {
+   "id": "S12",
+   "name": "海港市市产业园区改革发展办公室",
+   "column": "动态信息",
+   "kind": "行业动态",
+   "mode": "auto",
+   "on": true,
+   "url": "https://www.example.gov.cn/bbwjjqgwh/dtxx/",
+   "note": "海港市园区办；新闻只作导航，须找回原件"
+  },
+  {
+   "id": "S13",
+   "name": "临海市市生态环境局",
+   "column": "通知公告",
+   "kind": "项目审批",
+   "mode": "auto",
+   "on": true,
+   "url": "http://sthjj.example.gov.cn/",
+   "note": "临海市生态环境局；环评与许可"
+  },
+  {
+   "id": "S14",
+   "name": "海港市市生态环境局",
+   "column": "通知公告",
+   "kind": "项目审批",
+   "mode": "auto",
+   "on": true,
+   "url": "http://sthjj.example.gov.cn/tzgg/",
+   "note": "海港市生态环境局；环评与许可"
+  },
+  {
+   "id": "S16",
+   "name": "华南政府采购网",
+   "column": "采购公告",
+   "kind": "政府采购",
+   "mode": "auto",
+   "on": true,
+   "url": "https://zfcg.example.gov.cn/",
+   "note": "前端渲染，静态页可读标题级登记"
+  },
+  {
+   "id": "S17",
+   "name": "华南公共资源交易平台（新入口）",
+   "column": "交易公告",
+   "kind": "公共资源交易",
+   "mode": "auto",
+   "on": true,
+   "url": "http://ggzy.jgswj.example.gov.cn/",
+   "note": "新入口；标题级"
+  },
+  {
+   "id": "S18",
+   "name": "中国物流与采购网",
+   "column": "行业动态",
+   "kind": "行业网站",
+   "mode": "auto",
+   "on": true,
+   "url": "http://www.chinawuliu.com.cn/",
+   "note": "中国物流与采购网；新闻只作导航"
+  },
+  {
+   "id": "S19",
+   "name": "自治区交通运输厅",
+   "column": "新媒体信息",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://jtt.example.gov.cn/xwdt/zwxmtxx/",
+   "note": "交通运输厅新闻与试点"
+  },
+  {
+   "id": "S5",
+   "name": "南海湾港集团（北湾港务旧网）",
+   "column": "集团动态",
+   "kind": "国企采购",
+   "mode": "auth",
+   "on": false,
+   "url": "https://www.bbwgw.com/",
+   "note": "详情页被站方安全系统拦截；需站方授权"
+  },
+  {
+   "id": "S6",
+   "name": "华南投资集团电子采购平台",
+   "column": "采购公告",
+   "kind": "国企采购",
+   "mode": "auth",
+   "on": false,
+   "url": "https://new.gigeps.com/",
+   "note": "法律声明禁止自动抓取；需书面授权或数据服务"
+  },
+  {
+   "id": "P13",
+   "name": "自治区国资委",
+   "column": "通知公告",
+   "kind": "政策发布",
+   "mode": "auto",
+   "on": true,
+   "url": "http://gzw.example.gov.cn/",
+   "note": "自治区国资委监管企业动态与政策"
+  },
+  {
+   "id": "P14",
+   "name": "国务院国资委",
+   "column": "政策发布",
+   "kind": "国家政策",
+   "mode": "auto",
+   "on": true,
+   "url": "http://www.sasac.gov.cn/",
+   "note": "国务院国资委政策发布"
+  },
+  {
+   "id": "S20",
+   "name": "云南省公共资源交易平台",
+   "column": "交易公告",
+   "kind": "公共资源交易",
+   "mode": "auto",
+   "on": true,
+   "url": "https://ggzy.yn.gov.cn/",
+   "note": "周边省份（云南）；按业务拓展需要关注"
+  },
+  {
+   "id": "S21",
+   "name": "贵州省公共资源交易平台",
+   "column": "交易公告",
+   "kind": "公共资源交易",
+   "mode": "auto",
+   "on": true,
+   "url": "https://ggzy.guizhou.gov.cn/",
+   "note": "周边省份（贵州）；按业务拓展需要关注"
+  },
+  {
+   "id": "S22",
+   "name": "广东省公共资源交易平台",
+   "column": "交易公告",
+   "kind": "公共资源交易",
+   "mode": "auto",
+   "on": true,
+   "url": "https://ygp.gdzwfw.gov.cn/",
+   "note": "周边省份（广东）；按业务拓展需要关注"
+  },
+  {
+   "id": "SX1",
+   "name": "云南、广东、贵州公共资源交易平台",
+   "column": "交易公告",
+   "kind": "公共资源交易",
+   "mode": "auto",
+   "on": false,
+   "url": "",
+   "note": "周边省份；按业务拓展需要启用"
+  },
+  {
+   "id": "SX2",
+   "name": "重点货主企业官网",
+   "column": "采购 / 新闻",
+   "kind": "货主官网",
+   "mode": "auto",
+   "on": false,
+   "url": "",
+   "note": "在下方「新增网站」逐个添加"
+  }
+ ],
+ "authDomains": [
+  "gigeps.com",
+  "bbwgw.com"
+ ],
+ "items": [
+  {
+   "id": "LD-01",
+   "kind": "间接信号",
+   "signal": "资源处置",
+   "change": "状态变化",
+   "changeNote": "12-08 首次挂牌 → 12-18 重新发布 → 12-18 流拍",
+   "title": "浦北县寨圩镇绿色高端家具产业园工程建设项目剩余砂石资源拍卖（流拍）",
+   "short": "浦北寨圩剩余砂石资源流拍",
+   "cargo": "砂石骨料",
+   "region": "临海市浦北",
+   "date": "12-18",
+   "publisher": "华南公共资源交易平台",
+   "goods": "砂石骨料；起拍量与单位需开原文核",
+   "transport": "起点：浦北县寨圩镇家具产业园项目地；终点：由买受人决定",
+   "timeInfo": "已流拍；下一次挂牌时间看后续公告",
+   "firms": "发布：华南公共资源交易平台（非货主）；处置方：需开原文核；买受人：暂无（流拍）",
+   "analysis": "成交后买受人需要把剩余砂石运走，可能形成短驳运输。流拍说明价格或条件没被接受，可盯重新挂牌，并提前向处置方了解提运期限与方式。",
+   "known": [
+    "项目名称与发布平台",
+    "12-18 流拍（标题级）"
+   ],
+   "toVerify": [
+    "起拍量与单位",
+    "处置方全称",
+    "提运期限与运输方式"
+   ],
+   "next": "盯重新挂牌；问处置方提运要求",
+   "basis": [
+    {
+     "label": "流拍公告",
+     "url": "http://ggzy.jgswj.example.gov.cn/ggzy/projectDetails.html?infoid=39c0e53e-7300-4550-a700-c396310d576e&categorynum=001004003002",
+     "loc": "列表标题「…剩余砂石资源流拍公告」",
+     "level": "标题级"
+    },
+    {
+     "label": "拍卖（重新发布）",
+     "url": "http://ggzy.jgswj.example.gov.cn/ggzy/projectDetails.html?infoid=df1c1e84-e25c-49d1-861f-e6303ef2976c&categorynum=001004003001",
+     "loc": "列表标题「…剩余砂石资源拍卖（重新发布）」",
+     "level": "标题级"
+    },
+    {
+     "label": "首次挂牌",
+     "url": "http://ggzy.jgswj.example.gov.cn/ggzy/projectDetails.html?infoid=4c65f336-4683-487d-9388-bc1550f453c1&categorynum=001004003001",
+     "loc": "列表标题「…剩余砂石资源」",
+     "level": "标题级"
+    }
+   ],
+   "policyIds": []
+  },
+  {
+   "id": "LD-02",
+   "kind": "间接信号",
+   "signal": "港口新增能力",
+   "change": "补充公告",
+   "changeNote": "12-11 发布招标文件补遗书（01）",
+   "title": "南海湾港临海市港域大榄坪南作业区内1号至内5号江海联运泊位工程智能装卸系统总承包采购 · 补遗书（01）",
+   "short": "大榄坪南作业区江海联运泊位 · 补遗书",
+   "cargo": "港口集疏运",
+   "region": "临海市港",
+   "date": "12-11",
+   "publisher": "华南公共资源交易平台",
+   "goods": "建成后为江海联运货物；货类需核",
+   "transport": "临海市港大榄坪港区 ↔ 腹地；疏港方向需核",
+   "timeInfo": "装卸系统总承包招标阶段；泊位投运时间需核",
+   "firms": "发布：华南公共资源交易平台（非货主）；招标人：需开原文核；港口运营方：需核",
+   "analysis": "5 个江海联运泊位建成后，港区短驳与疏港陆运会增加；本次是装卸系统采购，不直接产生运输招标，适合提前接触港口运营方。",
+   "known": [
+    "工程名称与港区位置",
+    "12-11 补遗书（标题级）"
+   ],
+   "toVerify": [
+    "招标人与港口运营方",
+    "泊位投运时间",
+    "疏港运输组织方式"
+   ],
+   "next": "核运营方与投运时间",
+   "basis": [
+    {
+     "label": "补遗书（01）",
+     "url": "http://ggzy.jgswj.example.gov.cn/ggzy/projectDetails.html?infoid=ffae3d77-b1dc-4571-b8ff-dff3b27f7ae2&categorynum=001001003002",
+     "loc": "列表标题「…智能装卸系统总承包采购项目招标文件补遗书（01）」",
+     "level": "标题级"
+    }
+   ],
+   "policyIds": [
+    "PL-01",
+    "PL-02"
+   ]
+  },
+  {
+   "id": "LD-03",
+   "kind": "间接信号",
+   "signal": "工程进入施工",
+   "change": "无变化",
+   "changeNote": "09-11 施工招标；之后无新公告，不再推送",
+   "title": "北湾港务海港市新通道联运中心铁路专用线工程施工",
+   "short": "海港市新通道联运中心铁路专用线施工",
+   "cargo": "砂石骨料",
+   "region": "海港市",
+   "date": "09-11",
+   "publisher": "华南公共资源交易平台",
+   "goods": "施工期砂石、水泥、钢材；量需核",
+   "transport": "工地在海港市；材料来源需核",
+   "timeInfo": "施工招标已发布；开工与材料进场时间需核",
+   "firms": "发布：华南公共资源交易平台（非货主）；招标人、中标施工单位：需核",
+   "analysis": "铁路专用线施工期需要地材进场；施工招标不是运输招标，要找中标施工单位问地材采购与运输分包。",
+   "known": [
+    "工程名称与地点",
+    "施工招标已发布"
+   ],
+   "toVerify": [
+    "中标施工单位",
+    "地材采购与运输分包方式"
+   ],
+   "next": "问中标施工单位地材运输",
+   "basis": [
+    {
+     "label": "施工招标",
+     "url": "http://ggzy.jgswj.example.gov.cn/ggzy/projectDetails.html?infoid=9fcb59b2-463d-4ac5-b9c3-26e29ea4f560&categorynum=001001004006",
+     "loc": "列表标题「【海港市市】北湾港务海港市新通道联运中心铁路专用线工程施工」",
+     "level": "标题级"
+    }
+   ],
+   "policyIds": [
+    "PL-02"
+   ]
+  },
+  {
+   "id": "LD-04",
+   "kind": "间接信号",
+   "signal": "生产线改造",
+   "change": "新增",
+   "changeNote": "环评受理公示新出现",
+   "title": "华南信发铝电有限公司一期氧化铝溶出生产线全管道化绿色升级改造工程项目环评审批申请",
+   "short": "信发铝电氧化铝生产线改造 · 环评受理",
+   "cargo": "其他大宗",
+   "region": "百山市",
+   "date": "受理公示",
+   "publisher": "自治区生态环境厅",
+   "goods": "原料与产品运输；品类与量需核",
+   "transport": "厂区在百山市；原料来源与产品去向需核",
+   "timeInfo": "环评受理阶段，未到招采",
+   "firms": "环评申请单位：华南信发铝电有限公司（申请单位不等于运费付款方）",
+   "analysis": "生产线改造可能改变原料与产品运量；目前只是环评受理，没有发运单或承运招募，不认定缺车。",
+   "known": [
+    "企业全称与项目名称",
+    "环评受理"
+   ],
+   "toVerify": [
+    "项目阶段与是否增产",
+    "原料来源与外运方式",
+    "采购主体"
+   ],
+   "next": "核项目阶段与外运方式",
+   "basis": [
+    {
+     "label": "环评受理公示",
+     "url": "http://sthjt.example.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/hjyxslgk/t28373280.shtml",
+     "loc": "表 1 第 3 行",
+     "level": "官方原文"
+    }
+   ],
+   "policyIds": [
+    "PL-05"
+   ]
+  },
+  {
+   "id": "LD-05",
+   "kind": "间接信号",
+   "signal": "园区建设",
+   "change": "无变化",
+   "changeNote": "已记录，之后无新公告，不再推送",
+   "title": "中国东盟国际冷链集拼物流产业园项目填海工程生态环境影响报告书",
+   "short": "东盟冷链集拼物流产业园 · 填海环评",
+   "cargo": "砂石骨料",
+   "region": "临海市大榄坪",
+   "date": "受理公示",
+   "publisher": "自治区生态环境厅",
+   "goods": "建设期填海砂石；运营期冷链集拼货物",
+   "transport": "临海市大榄坪综合物流加工区建设用海范围内",
+   "timeInfo": "环评阶段；建设与运营时间需核",
+   "firms": "申请单位：临海市市海洋局（行政申请单位，非货主）；实际建设与运营方：需核",
+   "analysis": "建设期填海可能有砂石运输，运营期是冷链集拼；申请单位是政府部门，要另找建设方与运营方。",
+   "known": [
+    "项目名称与位置",
+    "环评受理"
+   ],
+   "toVerify": [
+    "建设方与运营方",
+    "填海材料来源",
+    "开工时间"
+   ],
+   "next": "核建设方与开工时间",
+   "basis": [
+    {
+     "label": "环评受理公示",
+     "url": "http://sthjt.example.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/hjjccf/xzxk/hjyxslgk/t28319231.shtml",
+     "loc": "表 1 第 3 行",
+     "level": "官方原文"
+    }
+   ],
+   "policyIds": [
+    "PL-01"
+   ]
+  },
+  {
+   "id": "LD-06",
+   "kind": "直接需求",
+   "signal": "运输采购",
+   "change": "已截止",
+   "changeNote": "原轮已截止，留作客户与线路参考",
+   "title": "华南临海市星海运河矿产投资开发有限公司 磨刀水矿山砂石运输采购（HG2026-FW436）",
+   "short": "星海运河矿产 · 磨刀水矿山砂石运输（原轮）",
+   "cargo": "砂石骨料",
+   "region": "临海市",
+   "date": "原轮",
+   "publisher": "公开招标文件（PDF）",
+   "goods": "砂石骨料；入围框架预计总量 100 万吨（不保底，不是单线量）",
+   "transport": "起点：磨刀水矿山；终点按原文线路表",
+   "timeInfo": "原轮已截止；增补或新批次需核",
+   "firms": "历史招标人、项目单位：华南临海市星海运河矿产投资开发有限公司",
+   "analysis": "该矿山有过运输采购，说明有持续外运需求；原轮已截止，不作在招推介，可核是否发布增补或新批次。",
+   "known": [
+    "招标人全称",
+    "框架预计总量 100 万吨",
+    "矿区核发排污许可"
+   ],
+   "toVerify": [
+    "是否发布增补或新批次",
+    "新线路与截止时间"
+   ],
+   "next": "核增补或新批次",
+   "basis": [
+    {
+     "label": "招标文件 PDF",
+     "url": "https://jthg.zcjb.com.cn/ebidding/api/base/file/withoutPermission/download?fileId=2060277525906952193",
+     "loc": "HG2026-FW436，第 1–5 页，2.1–2.4、5.1",
+     "level": "官方原文"
+    },
+    {
+     "label": "临海市市生态环境局工作动态",
+     "url": "http://sthjj.example.gov.cn/xw/gzdt/t28150997.shtml",
+     "loc": "正文第 1 段",
+     "level": "官方原文"
+    }
+   ],
+   "policyIds": [
+    "PL-01"
+   ]
+  },
+  {
+   "id": "LD-07",
+   "kind": "直接需求",
+   "signal": "运输采购",
+   "change": "已截止",
+   "changeNote": "原轮已截止，留作线路参考",
+   "title": "华南高速物流股份有限公司2026年第三批水泥（新宁市、百山市地区）运输服务采购公告",
+   "short": "高速物流 · 第三批水泥运输（新宁市、百山市）",
+   "cargo": "水泥",
+   "region": "新宁市、百山市",
+   "date": "原轮",
+   "publisher": "华南交通投资集团招采栏目",
+   "goods": "水泥；例：隆安海螺 → 田东林逢 132,268 吨，隆安海螺 → 新宁市坛洛 79,176 吨（公告计划量，非缺口）",
+   "transport": "起点：隆安海螺；终点：田东林逢、新宁市坛洛等",
+   "timeInfo": "原轮已截止；下一批需盯",
+   "firms": "采购人：华南高速物流股份有限公司（集团内单位；可投标承运，不计新增外部客户）",
+   "analysis": "线路与计划量清楚，可作为下一批投标的线路与价格参考；隆安海螺 → 田东林逢这条线路可先拿去算保本价。",
+   "known": [
+    "采购人",
+    "起讫与计划量"
+   ],
+   "toVerify": [
+    "下一批发布时间",
+    "本轮中标价"
+   ],
+   "next": "盯第四批；可先测算线路",
+   "calcAsk": "隆安海螺到林逢，水泥 32 吨，空车返回，至少收多少？",
+   "basis": [
+    {
+     "label": "采购公告",
+     "url": "http://example.com/contents/19/22619.html",
+     "loc": "正文表 1 第 4、10 行（起运地、卸货地、采购量）",
+     "level": "官方原文"
+    }
+   ],
+   "policyIds": []
+  },
+  {
+   "id": "LD-08",
+   "kind": "直接需求",
+   "signal": "运输采购",
+   "change": "已截止",
+   "changeNote": "原轮已截止，留作线路参考",
+   "title": "华南高速物流股份有限公司2026年第三批沥青（朗山市、贺川市地区）运输服务采购公开采购公告",
+   "short": "高速物流 · 第三批沥青运输（朗山市、贺川市）",
+   "cargo": "道路沥青",
+   "region": "临海市港 → 朗山市",
+   "date": "原轮",
+   "publisher": "华南交通投资集团招采栏目",
+   "goods": "道路沥青；例：临海市港沥青库 → 灵川潮田 9,840 吨（公告计划量，非缺口）；需危货运输资质",
+   "transport": "起点：临海市港沥青库；终点：朗山市灵川潮田等",
+   "timeInfo": "原轮已截止；下一批需盯",
+   "firms": "采购人：华南高速物流股份有限公司（集团内单位；可投标承运，不计新增外部客户）",
+   "analysis": "沥青属危货，先核我方车辆与司机资质再决定是否参与下一批。",
+   "known": [
+    "采购人",
+    "起讫与计划量"
+   ],
+   "toVerify": [
+    "我方危货资质",
+    "下一批发布时间"
+   ],
+   "next": "先核危货资质",
+   "basis": [
+    {
+     "label": "采购公告",
+     "url": "http://example.com/contents/19/22059.html",
+     "loc": "正文表 1 第 5 行",
+     "level": "官方原文"
+    }
+   ],
+   "policyIds": []
+  }
+ ]
+}

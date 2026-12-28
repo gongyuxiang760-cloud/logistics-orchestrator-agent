@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>车货匹配 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="poc.css" />
+  <link rel="stylesheet" href="scenes.css" />
+</head>
+<body class="glass" data-page="match">
+  <div class="mock-banner">
+    <span><strong>车货匹配</strong> · 应急调度 · 附近运力 · 抢单 / 竞价</span>
+    <span id="clock"></span>
+  </div>
+  <div class="shell">
+    <div id="p0RailMount"></div>
+    <main class="abc">
+      <section class="panel-b">
+        <div class="work-head">
+          <div>
+            <h1>车货匹配 · 应急调度</h1>
+            <p>临时加量或运力紧张时发布应急发单，附近自有车与社会运力抢单或报价；调度确认成交后进入派车流程，所有写入经确认后生效并留痕。</p>
+          </div>
+          <button type="button" class="btn phone-entry" id="btnPhoneSpot">司机端小程序</button>
+        </div>
+        <div class="panel map-card">
+          <div class="map-head">
+            <h3>附近运力与线路</h3>
+            <span class="map-route-line" id="spotRouteLine"></span>
+          </div>
+          <div id="spotMap"></div>
+        </div>
+        <div class="panel mt">
+          <h3>附近运力</h3>
+          <div id="spotNearby"></div>
+        </div>
+        <div class="panel mt">
+          <h3>我的发单</h3>
+          <div id="spotOrders"></div>
+        </div>
+      </section>
+      <aside class="panel-c" id="panelC">
+        <div class="c-head">
+          <h4>发单设置</h4>
+          <button type="button" class="btn-c-gear" id="btnCSettings" title="收起右侧栏" aria-label="收起右侧栏">»</button>
+        </div>
+        <div class="c-body">
+          <div class="panel">
+            <h3>发起应急发单</h3>
+            <form id="spotForm" class="form-grid" autocomplete="off">
+              <label class="full">起点<input id="sfOrigin" value="海港市码头" /></label>
+              <label class="full">终点<input id="sfDest" value="新宁市江南" /></label>
+              <label>货类<input id="sfCargo" value="铝土矿" /></label>
+              <label>吨数<input id="sfTons" type="number" value="32" step="0.1" /></label>
+              <label>最晚装车（今天 时:分）<input id="sfLoad" value="14:00" placeholder="14:00" /></label>
+              <label>限价（元/吨）<input id="sfCap" type="number" value="58" step="0.5" /></label>
+              <div class="mode-col full">
+                <span>模式</span>
+                <label><input type="radio" name="sfMode" value="抢单" checked /> 抢单（先到先得）</label>
+                <label><input type="radio" name="sfMode" value="竞价" /> 竞价（多方报价，调度选标）</label>
+              </div>
+              <label class="full">发单原因<input id="sfReason" value="临时加量 1 车，现有排班接不上" /></label>
+              <button type="submit" class="btn primary full" id="btnPublish">发布应急发单</button>
+              <div class="muted full" id="spotPermNote"></div>
+            </form>
+            <div id="spotDraftHost"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="phone-view" id="phoneView" hidden>
+    <div class="phone-backdrop" data-phone-close></div>
+    <div class="phone-shell" role="dialog" aria-modal="true" aria-label="司机端小程序">
+      <div class="phone-frame">
+        <div class="phone-status"><span id="phoneClock">09:41</span><span>5G 86%</span></div>
+        <div class="phone-topbar"><b>司机端小程序</b><button type="button" class="phone-close" data-phone-close aria-label="关闭">×</button></div>
+        <div class="phone-screen">
+          <div class="phone-head">货源推送 <small>按车牌切换司机</small></div>
+          <select id="driverPick" class="phone-sel"></select>
+          <div id="spotPhone" class="phone-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="p0-fx.js"></script>
+  <script src="map-widget.js"></script>
+  <script src="scenes.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>对账报账 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="poc.css" />
+  <link rel="stylesheet" href="scenes.css" />
+</head>
+<body class="glass" data-page="recon">
+  <div class="mock-banner">
+    <span><strong>对账报账</strong> · 对账单发司机确认 · 确认 / 异议 · 电子凭证</span>
+    <span id="clock"></span>
+  </div>
+  <div class="shell">
+    <div id="p0RailMount"></div>
+    <main class="abc single">
+      <section class="panel-b">
+        <div class="work-head">
+          <div>
+            <h1>对账报账 · 司机对账确认</h1>
+            <p>本期承运商对账逐行发到司机微信群确认，司机在群里回复「确认无误」后生成电子凭证留档，有异议写清理由回到对账岗核对；确认记录与写入结果留痕。</p>
+          </div>
+          <button type="button" class="btn phone-entry" id="btnPhoneRecon">对账微信群</button>
+        </div>
+        <div class="kpis" id="confirmStats"></div>
+        <div class="panel">
+          <div class="row-head">
+            <h3>对账行 · 发微信给司机确认</h3>
+            <span class="muted" id="confirmSource"></span>
+          </div>
+          <div class="muted" id="confirmPermNote"></div>
+          <div id="confirmRows" class="tbl-wrap"></div>
+          <div id="confirmDraftHost"></div>
+          <div class="muted mt-s">状态只有三种：未发送（可发微信给司机确认）、已发送（可查看对账单；司机已提异议的可看异议记录或重新发微信）、已确认（可查看电子凭证）。点表格任一行选中司机，再点「对账微信群」在手机上查看该司机群聊，司机在群里回复即可确认或提异议。</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="phone-view" id="phoneView" hidden>
+    <div class="phone-backdrop" data-phone-close></div>
+    <div class="phone-shell" role="dialog" aria-modal="true" aria-label="对账微信群">
+      <div class="phone-frame">
+        <div class="phone-status"><span id="phoneClock">09:41</span><span>5G 86%</span></div>
+        <div class="phone-topbar"><b>微信</b><button type="button" class="phone-close" data-phone-close aria-label="关闭">×</button></div>
+        <div class="phone-screen wx-screen">
+          <div class="wx-ghead">
+            <span class="wx-back" aria-hidden="true">‹</span>
+            <div class="wx-gtitle"><span id="wxGroupTitle">宏润物流 · 12月对账群(8)</span><small id="wxGroupSub">星港物流对账员 + 7 位司机</small></div>
+            <span class="wx-more" aria-hidden="true">···</span>
+          </div>
+          <div class="wx-pickbar">
+            <span>查看司机</span>
+            <select id="wxRowPick" class="phone-sel wx-pick" aria-label="查看司机"></select>
+          </div>
+          <div id="wxPhone" class="chat-list wx-chat"></div>
+          <div id="wxInputBar" class="wx-inputbar">
+            <div class="wx-quick" id="wxQuick"></div>
+            <div class="wx-inrow">
+              <input id="wxInput" type="text" maxlength="120" placeholder="在群里说点什么…" autocomplete="off" />
+              <button type="button" class="wx-send" id="wxSend">发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="关闭">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="p0-fx.js"></script>
+  <script src="scenes.js"></script>
+</body>
+</html>

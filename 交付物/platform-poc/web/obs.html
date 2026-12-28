@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>开发评测观测平台 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="obs.css" />
+</head>
+<body class="glass obs">
+  <header class="ob-top">
+    <div class="ob-brand">
+      <b>星港物流 · 开发评测观测平台</b>
+      <small>依据 AI Agent Handbook（第 6、8、10、13、14、16、18–23 章）与 Anthropic / FDE 知识库</small>
+    </div>
+    <div class="ob-sw" id="sw" role="tablist" aria-label="评测对象"></div>
+    <div class="ob-right">
+      <button type="button" class="ob-btn" id="runReg">跑回归评测</button>
+      <button type="button" class="ob-btn ghost" id="runLlm">用大模型跑语料</button>
+      <span class="ob-who" id="who"></span>
+    </div>
+  </header>
+  <div class="ob-run" id="runBar" hidden></div>
+  <div class="ob-body">
+    <nav class="ob-nav" id="nav">
+      <button type="button" data-p="ov" class="on">大盘</button>
+      <button type="button" data-p="cov">维度覆盖</button>
+      <button type="button" data-p="tr">轨迹与 Badcase</button>
+      <button type="button" data-p="fd">优化方向</button>
+      <button type="button" data-p="runs">评测记录</button>
+      <div class="ob-nav-foot" id="navFoot"></div>
+    </nav>
+    <main class="ob-main" id="main"></main>
+  </div>
+  <div class="ob-mask" id="mask" hidden><div class="ob-modal" id="modal" role="dialog" aria-modal="true"></div></div>
+  <div class="ob-login" id="login" hidden>
+    <div class="ob-login-card">
+      <h2>进入开发评测观测平台</h2>
+      <p>这里给开发和评测人员看智能体评测，和业务工作台分开登录。</p>
+      <div id="loginUsers"></div>
+    </div>
+  </div>
+  <script src="obs.js"></script>
+</body>
+</html>

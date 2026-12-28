@@ -1,0 +1,115 @@
+{
+ "source": "甲方1217《五车两路线四组合》公式倒推",
+ "sheet_check": {
+  "lane1": {
+   "profit_trip": "254.10",
+   "sheet": "254.17",
+   "fixed_trip": "708.34"
+  },
+  "lane2": {
+   "profit_trip": "317.78",
+   "sheet": "317.90",
+   "fixed_trip": "893.33"
+  }
+ },
+ "cases": [
+  {
+   "lane": "lane1",
+   "scenario": "empty",
+   "be_empty": "74.90",
+   "be_back": "49.25",
+   "be_prob": "None",
+   "breakeven": "74.90",
+   "back_floor": "22.35",
+   "ref_lo": "78.84",
+   "ref_hi": "85.11",
+   "cushion": "-16.90",
+   "cycle_empty_tax": "2392.77",
+   "cycle_back_tax": "3110.35"
+  },
+  {
+   "lane": "lane1",
+   "scenario": "back",
+   "be_empty": "74.90",
+   "be_back": "49.25",
+   "be_prob": "None",
+   "breakeven": "49.25",
+   "back_floor": "22.35",
+   "ref_lo": "51.84",
+   "ref_hi": "55.97",
+   "cushion": "8.75",
+   "cycle_empty_tax": "2392.77",
+   "cycle_back_tax": "3110.35"
+  },
+  {
+   "lane": "lane1",
+   "scenario": "prob",
+   "back_prob": "0.7",
+   "be_empty": "74.90",
+   "be_back": "49.25",
+   "be_prob": "56.95",
+   "breakeven": "56.95",
+   "back_floor": "22.35",
+   "ref_lo": "59.95",
+   "ref_hi": "64.72",
+   "cushion": "1.05",
+   "cycle_empty_tax": "2392.77",
+   "cycle_back_tax": "3110.35"
+  },
+  {
+   "lane": "lane2",
+   "scenario": "empty",
+   "be_empty": "80.11",
+   "be_back": "48.08",
+   "be_prob": "None",
+   "breakeven": "80.11",
+   "back_floor": "18.97",
+   "ref_lo": "84.33",
+   "ref_hi": "91.03",
+   "cushion": "-21.11",
+   "cycle_empty_tax": "2562.40",
+   "cycle_back_tax": "3175.55"
+  },
+  {
+   "lane": "lane2",
+   "scenario": "back",
+   "be_empty": "80.11",
+   "be_back": "48.08",
+   "be_prob": "None",
+   "breakeven": "48.08",
+   "back_floor": "18.97",
+   "ref_lo": "50.61",
+   "ref_hi": "54.64",
+   "cushion": "10.92",
+   "cycle_empty_tax": "2562.40",
+   "cycle_back_tax": "3175.55"
+  },
+  {
+   "lane": "lane2",
+   "scenario": "prob",
+   "back_prob": "0.7",
+   "be_empty": "80.11",
+   "be_back": "48.08",
+   "be_prob": "57.69",
+   "breakeven": "57.69",
+   "back_floor": "18.97",
+   "ref_lo": "60.73",
+   "ref_hi": "65.56",
+   "cushion": "1.31",
+   "cycle_empty_tax": "2562.40",
+   "cycle_back_tax": "3175.55"
+  },
+  {
+   "lane": "lane1",
+   "scenario": "empty",
+   "tons": "30",
+   "breakeven": "78.80"
+  },
+  {
+   "lane": "lane1",
+   "scenario": "back",
+   "back_price": "40",
+   "breakeven": "57.25"
+  }
+ ]
+}

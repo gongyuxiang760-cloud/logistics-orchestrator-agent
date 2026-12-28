@@ -1,0 +1,13 @@
+.DS_Store
+.env
+*.pyc
+__pycache__/
+data/*.db
+data/*.db-*
+data/exports/
+data/inbox/
+data/uploads/
+data/bin/
+data/eval-packets/
+data/runtime/
+screenshots/

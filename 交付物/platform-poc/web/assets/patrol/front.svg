@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16212e"/><stop offset="1" stop-color="#0a1118"/></linearGradient></defs>
+  <rect width="320" height="220" fill="url(#bg)"/>
+  <rect x="10" y="10" width="300" height="200" rx="8" fill="#101a24" stroke="#233547"/>
+  <g transform="translate(0,26)">
+    <path d="M36 150 L36 88 Q36 70 54 66 L96 58 L120 34 L176 34 L200 60 L252 68 Q272 72 272 92 L272 150 Q272 158 262 158 L240 158 A24 24 0 0 0 192 158 L120 158 A24 24 0 0 0 72 158 L46 158 Q36 158 36 150 Z" fill="#26384a" stroke="#5c7d96" stroke-width="2.2"/>
+    <rect x="104" y="42" width="66" height="24" rx="4" fill="rgba(150,200,230,.35)"/><rect x="60" y="92" width="34" height="16" rx="3" fill="rgba(255,220,140,.45)"/><rect x="226" y="92" width="34" height="16" rx="3" fill="rgba(255,220,140,.45)"/><rect x="128" y="112" width="52" height="14" rx="2" fill="rgba(20,30,40,.7)"/>
+  </g>
+  <text x="20" y="30" fill="#b9cad8" font-size="11">车头 · 2026-12-28 06:42</text>
+  <text x="20" y="204" fill="#7e94a6" font-size="10">巡检拍照</text>
+</svg>

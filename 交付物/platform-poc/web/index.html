@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>星港物流 Agent 平台</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="poc.css" />
+  <style>
+    body.glass { display:grid; place-items:center; padding:24px; }
+    .card {
+      width:min(520px,92vw); padding:36px 32px; border-radius:18px;
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+      -webkit-backdrop-filter:blur(28px) saturate(165%); backdrop-filter:blur(28px) saturate(165%);
+      box-shadow:var(--shadow-lift), inset 0 1px 0 rgba(255,255,255,.28); color:#e8eef7;
+    }
+    h1 { margin:0 0 8px; font-size:22px; color:#fff; text-shadow:0 0 20px rgba(0,194,168,.35); }
+    p { margin:0 0 12px; color:#9aafc4; font-size:14px; line-height:1.55; }
+    a.go {
+      display:block; text-align:center; text-decoration:none; color:#041018;
+      background:linear-gradient(135deg,var(--teal),var(--teal2));
+      padding:12px 16px; border-radius:10px; font-weight:600; margin-bottom:10px; box-shadow:0 6px 18px var(--glow);
+    }
+    a.go.ghost { background:rgba(255,255,255,.08); color:#c9d7e8; border:1px solid rgba(255,255,255,.18); box-shadow:none; }
+    .tag { display:inline-block; font-size:11px; color:var(--teal2); border:1px solid rgba(0,194,168,.4); padding:2px 8px; border-radius:999px; margin-bottom:14px; }
+    .sec { font-size:12px; color:#7f95ad; margin:16px 0 8px; letter-spacing:.04em; }
+    select { width:100%; border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; border:1px solid rgba(255,255,255,.22); margin-bottom:12px; }
+  </style>
+</head>
+<body class="glass">
+  <div class="card fx-beam fx-spot">
+    <div class="tag">星港物流 Agent 平台</div>
+    <h1>星港物流 Agent 平台</h1>
+    <p>单据处理、对账报账、车辆档案与维保、经营测算、经营问数、车货匹配、货源发现、政策监测，都从一个工作台进入。</p>
+    <div class="sec">以哪个岗位登录</div>
+    <select id="who"></select>
+    <a class="go" href="app.html">进入工作台</a>
+    <a class="go ghost" href="board.html">统一看板</a>
+    <div class="sec">业务模块</div>
+    <a class="go ghost" href="match.html">车货匹配 · 应急调度</a>
+    <a class="go ghost" href="recon.html">对账报账 · 司机对账确认</a>
+    <a class="go ghost" href="vehicle.html">车辆运行与维保 · 出车巡检</a>
+    <a class="go ghost" href="admin.html">管理中心</a>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="p0-fx.js"></script>
+  <script>
+    (async () => {
+      const { API, esc } = window.POC;
+      const [me, users] = await Promise.all([API.get("/api/me"), API.get("/api/users")]);
+      const sel = document.getElementById("who");
+      sel.innerHTML = users.map((u) => `<option value="${u.id}"${u.id === me.id ? " selected" : ""}>${esc(u.name)} · ${esc(u.role)}（${esc(u.org)}）</option>`).join("");
+      sel.onchange = () => API.post("/api/login", { uid: sel.value });
+    })();
+  </script>
+</body>
+</html>

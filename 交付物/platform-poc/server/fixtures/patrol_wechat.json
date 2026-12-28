@@ -1,0 +1,391 @@
+{
+  "version": 2,
+  "group": "星港物流车队安全巡检群",
+  "date": "2026-12-28",
+  "messages": [
+    {
+      "msg_id": "M-20261228-01",
+      "sender": "韦师傅",
+      "at": "2026-12-28 06:41",
+      "text": "临A60301D 车头",
+      "photos": [
+        {
+          "plate": "临A60301D",
+          "driver": "韦师傅",
+          "slot": "车头",
+          "file": "front.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-02",
+      "sender": "潘师傅",
+      "at": "2026-12-28 06:42",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60302D",
+          "driver": "潘师傅",
+          "slot": "车头",
+          "file": "front.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-03",
+      "sender": "覃师傅",
+      "at": "2026-12-28 06:43",
+      "text": "临A60303D 先发车头",
+      "photos": [
+        {
+          "plate": "临A60303D",
+          "driver": "覃师傅",
+          "slot": "车头",
+          "file": "front.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-04",
+      "sender": "韦师傅",
+      "at": "2026-12-28 06:44",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60301D",
+          "driver": "韦师傅",
+          "slot": "左侧",
+          "file": "left.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-05",
+      "sender": "潘师傅",
+      "at": "2026-12-28 06:45",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60302D",
+          "driver": "潘师傅",
+          "slot": "左侧",
+          "file": "left.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-06",
+      "sender": "韦师傅",
+      "at": "2026-12-28 06:46",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60301D",
+          "driver": "韦师傅",
+          "slot": "右侧",
+          "file": "right.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-07",
+      "sender": "覃师傅",
+      "at": "2026-12-28 06:47",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60303D",
+          "driver": "覃师傅",
+          "slot": "左侧",
+          "file": "left.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-08",
+      "sender": "韦师傅",
+      "at": "2026-12-28 06:48",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60301D",
+          "driver": "韦师傅",
+          "slot": "车尾",
+          "file": "rear.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-09",
+      "sender": "潘师傅",
+      "at": "2026-12-28 06:49",
+      "text": "右侧刮了一下，先拍下来",
+      "photos": [
+        {
+          "plate": "临A60302D",
+          "driver": "潘师傅",
+          "slot": "右侧",
+          "file": "right.svg",
+          "clarity": "清晰",
+          "label": "疑似异常",
+          "issues": [
+            "右侧车身明显擦碰，有凹陷"
+          ],
+          "box": {
+            "x": 30,
+            "y": 30,
+            "w": 28,
+            "h": 30
+          }
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-10",
+      "sender": "覃师傅",
+      "at": "2026-12-28 06:50",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60303D",
+          "driver": "覃师傅",
+          "slot": "车尾",
+          "file": "rear.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-11",
+      "sender": "韦师傅",
+      "at": "2026-12-28 06:51",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60301D",
+          "driver": "韦师傅",
+          "slot": "轮胎",
+          "file": "tire.svg",
+          "clarity": "清晰",
+          "label": "疑似异常",
+          "issues": [
+            "右后轮胎磨损明显，花纹偏浅"
+          ],
+          "box": {
+            "x": 34,
+            "y": 22,
+            "w": 30,
+            "h": 46
+          }
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-12",
+      "sender": "潘师傅",
+      "at": "2026-12-28 06:52",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60302D",
+          "driver": "潘师傅",
+          "slot": "车尾",
+          "file": "rear.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-13",
+      "sender": "覃师傅",
+      "at": "2026-12-28 06:53",
+      "text": "轮胎看不清，回头补",
+      "photos": [
+        {
+          "plate": "临A60303D",
+          "driver": "覃师傅",
+          "slot": "轮胎",
+          "file": "tire.svg",
+          "clarity": "模糊",
+          "label": "待人工确认",
+          "issues": [
+            "照片模糊，看不清轮胎"
+          ],
+          "box": {
+            "x": 30,
+            "y": 18,
+            "w": 36,
+            "h": 54
+          }
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-14",
+      "sender": "韦师傅",
+      "at": "2026-12-28 06:54",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60301D",
+          "driver": "韦师傅",
+          "slot": "挡风玻璃",
+          "file": "glass.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-15",
+      "sender": "潘师傅",
+      "at": "2026-12-28 06:55",
+      "text": "",
+      "photos": [
+        {
+          "plate": "临A60302D",
+          "driver": "潘师傅",
+          "slot": "轮胎",
+          "file": "tire.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-16",
+      "sender": "潘师傅",
+      "at": "2026-12-28 06:57",
+      "text": "挡风玻璃没拍清",
+      "photos": [
+        {
+          "plate": "临A60302D",
+          "driver": "潘师傅",
+          "slot": "挡风玻璃",
+          "file": "glass.svg",
+          "clarity": "模糊",
+          "label": "待人工确认",
+          "issues": [
+            "照片模糊，看不清挡风玻璃"
+          ],
+          "box": {
+            "x": 20,
+            "y": 15,
+            "w": 60,
+            "h": 35
+          }
+        }
+      ]
+    },
+    {
+      "msg_id": "M-20261228-17",
+      "sender": "王师傅（代发）",
+      "at": "2026-12-28 07:03",
+      "text": "临A60306D 出车前绕车检查，6 张齐（蒙师傅手机没电，我代发）",
+      "photos": [
+        {
+          "plate": "临A60304D",
+          "driver": "蒙师傅",
+          "slot": "车头",
+          "file": "front.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        },
+        {
+          "plate": "临A60304D",
+          "driver": "蒙师傅",
+          "slot": "左侧",
+          "file": "left.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        },
+        {
+          "plate": "临A60304D",
+          "driver": "蒙师傅",
+          "slot": "右侧",
+          "file": "right.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        },
+        {
+          "plate": "临A60304D",
+          "driver": "蒙师傅",
+          "slot": "车尾",
+          "file": "rear.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        },
+        {
+          "plate": "临A60304D",
+          "driver": "蒙师傅",
+          "slot": "轮胎",
+          "file": "tire.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        },
+        {
+          "plate": "临A60304D",
+          "driver": "蒙师傅",
+          "slot": "挡风玻璃",
+          "file": "glass.svg",
+          "clarity": "清晰",
+          "label": "正常",
+          "issues": [],
+          "box": null
+        }
+      ]
+    }
+  ]
+}

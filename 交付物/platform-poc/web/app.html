@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工作台 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="poc.css" />
+</head>
+<body class="glass">
+  <div class="mock-banner">
+    <span><strong>星港物流工作台</strong> · 单据处理 · 车辆档案 · 经营测算 · 经营问数 · 车货匹配 · 货源发现 · 政策监测</span>
+    <span id="clock"></span>
+  </div>
+  <div class="shell">
+    <div id="p0RailMount"></div>
+    <main class="abc">
+      <section class="panel-b">
+        <div class="stream-wrap">
+          <div class="stream" id="stream"></div>
+          <nav class="turn-rail" id="turnRail" aria-label="对话轮次"></nav>
+        </div>
+        <div class="hitl" id="hitl" aria-live="polite">
+          <div class="hitl-card">
+            <div class="hitl-top">
+              <span class="hitl-topic" id="hitlTopic">需要你确认</span>
+              <button type="button" class="hitl-x" id="hitlClose" title="关闭" aria-label="关闭">×</button>
+            </div>
+            <h3 id="hitlQ"></h3>
+            <table class="fields" id="hitlRows"></table>
+            <div class="hitl-opts" id="hitlOpts"></div>
+            <label class="hitl-custom" id="hitlCustomWrap">
+              <span aria-hidden="true">✎</span>
+              <input id="hitlCustom" type="text" placeholder="选项都不合适时，可以自己写" />
+            </label>
+            <div class="hitl-foot">
+              <span class="hitl-page" id="hitlPage"></span>
+              <div class="hitl-acts">
+                <button type="button" class="hitl-skip" id="hitlSkip">跳过</button>
+                <button type="button" class="hitl-next" id="hitlNext" disabled>确认</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="qbar" id="qbar"></div>
+          <div class="dock-row">
+            <button type="button" class="btn-up" id="btnUp" title="传磅单照片、扫描件或对账表（也可以直接拖进对话区）">传单据</button>
+            <input type="file" id="fileIn" multiple accept="image/*,.xlsx" hidden />
+            <input id="q" placeholder="直接说要办的事，比如：群里刚导了一批磅单帮我录一下" autocomplete="off" />
+            <button type="button" id="send">发送</button>
+          </div>
+          <div class="dock-stats" id="dockStats"></div>
+        </div>
+      </section>
+      <aside class="panel-c" id="panelC">
+        <div class="c-head">
+          <h4>当前条件</h4>
+          <button type="button" class="btn-c-gear" id="btnCSettings" title="收起右侧栏" aria-label="收起右侧栏">»</button>
+        </div>
+        <div class="c-body">
+          <div id="conds"></div>
+          <h4 style="margin-top:16px">已钉住的结果</h4>
+          <div id="pins"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="render.js"></script>
+  <script src="p0-fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

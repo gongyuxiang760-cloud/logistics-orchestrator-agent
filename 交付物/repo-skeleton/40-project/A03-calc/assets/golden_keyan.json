@@ -1,0 +1,66 @@
+{
+  "source": "甲方资料/1217资料拆包/04-经营测算-五车两路线四组合.xlsx",
+  "note": "期望值取自原表缓存值。验收以公式复算到分为准，不以过期备注为准。",
+  "combos": [
+    {
+      "combo": "组合1",
+      "route_id": "route1",
+      "toll_mode": 0,
+      "km": 744.8,
+      "toll_trip": 261.04,
+      "var_cost_trip": 2402.01,
+      "contrib_trip": 989.99,
+      "rev_tax": 368.2,
+      "opex_tax": 324.88,
+      "gross": 40.83,
+      "profit": 27.59,
+      "net": 20.69,
+      "profit_per_truck": 5.52
+    },
+    {
+      "combo": "组合2",
+      "route_id": "route1",
+      "toll_mode": 1,
+      "km": 744.8,
+      "toll_trip": 10.92,
+      "var_cost_trip": 2151.89,
+      "contrib_trip": 1240.11,
+      "rev_tax": 368.2,
+      "opex_tax": 297.73,
+      "gross": 67.18,
+      "profit": 53.85,
+      "net": 40.39,
+      "profit_per_truck": 10.77
+    },
+    {
+      "combo": "组合3",
+      "route_id": "route2",
+      "toll_mode": 0,
+      "km": 686.7,
+      "toll_trip": 99.37,
+      "var_cost_trip": 2282.22,
+      "contrib_trip": 1237.78,
+      "rev_tax": 285.12,
+      "opex_tax": 244.47,
+      "gross": 38.86,
+      "profit": 25.75,
+      "net": 19.31,
+      "profit_per_truck": 5.15
+    },
+    {
+      "combo": "组合4",
+      "route_id": "route2",
+      "toll_mode": 1,
+      "km": 686.7,
+      "toll_trip": 0,
+      "var_cost_trip": 2182.85,
+      "contrib_trip": 1337.15,
+      "rev_tax": 285.12,
+      "opex_tax": 236.42,
+      "gross": 46.68,
+      "profit": 33.54,
+      "net": 25.16,
+      "profit_per_truck": 6.71
+    }
+  ]
+}

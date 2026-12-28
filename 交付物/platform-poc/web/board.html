@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>看板 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="poc.css" />
+  <style>
+    body.glass { display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+    .page-main { flex:1; overflow:auto; padding:14px 18px 28px; }
+    .page-title { color:#e8eef7; font-size:14px; margin:0 0 4px; font-weight:600; }
+    .page-sub { color:#c5d4e4; font-size:12px; margin:0 0 14px; }
+    .sec { margin:18px 0 8px; display:flex; align-items:baseline; gap:10px; }
+    .sec h2 { margin:0; color:#e8eef7; font-size:13px; font-weight:650; }
+    .sec span { color:#9fb3c8; font-size:11px; }
+    .sec button { margin-left:auto; font-size:11px; padding:3px 10px; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#dbe7f3; cursor:pointer; }
+    .grid-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:0 4px 14px rgba(15,23,42,.06); position:relative; }
+    .card .mod { font-size:11px; color:#0d5c52; font-weight:650; letter-spacing:.04em; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .card h3 { margin:6px 0 8px; font-size:14px; line-height:1.55; }
+    .card .meta { font-size:11px; color:var(--faint); line-height:1.6; }
+    .card a, .card .lnk { font-size:12px; color:#0d5c52; cursor:pointer; background:none; border:0; padding:0; margin-right:12px; }
+    .card .tag { font-size:10px; padding:1px 7px; border-radius:6px; font-weight:700; letter-spacing:0; }
+    .card .tag.test { background:#fff4d6 !important; color:#8a5a00 !important; border:1px solid #f0d58a; }
+    .card .tag.skip { background:#eef2f6 !important; color:#5b6b7d !important; }
+    .card .tag.new { background:#e5484d !important; color:#fff !important; }
+    .card .meta { color:#4a5b6e !important; }
+    .nums { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
+    .nums b { font-size:11px; font-weight:600; background:#f1f6f5; color:#24433f; border-radius:6px; padding:2px 7px; }
+    .card ul { margin:0 0 8px; padding-left:18px; font-size:12px; color:#33475b; line-height:1.6; }
+    .card.unread { border-color:#e5484d55; box-shadow:0 0 0 2px #e5484d22; }
+    .empty { color:#9fb3c8; font-size:12px; }
+    .per { display:inline-flex; gap:2px; margin:8px 0 2px; padding:2px; border-radius:8px; background:#eef3f2; }
+    .per button { border:0; background:transparent; font-size:12px; padding:3px 12px; border-radius:6px; color:#4a5b6e; cursor:pointer; }
+    .per button.on { background:#fff; color:#0d5c52; font-weight:650; box-shadow:0 1px 3px rgba(15,23,42,.12); }
+  </style>
+</head>
+<body class="glass">
+  <div class="mock-banner"><span><strong>统一看板</strong> · 固定报告 · 推送 · 钉住的结果</span></div>
+  <div class="shell">
+    <div id="p0RailMount"></div>
+    <div class="page-main">
+      <div class="page-title">统一看板</div>
+      <div class="page-sub" id="sub">政策监测与货源发现每天自动采集公开网站，按日 / 周 / 月出固定报告（每个板块一张卡，卡里切换日报、周报、月报）；命中你关注词的变化推到「推送给我的」。</div>
+
+      <div class="sec"><h2>固定报告</h2><span id="repNote"></span></div>
+      <div class="grid-cards" id="reports"></div>
+
+      <div class="sec"><h2>推送给我的</h2><span id="noteNote"></span><button type="button" id="readAll" hidden>全部标为已读</button></div>
+      <div class="grid-cards" id="notices"></div>
+
+      <div class="sec"><h2>我钉住的</h2><span>每张卡是对话里某一轮的结论，钉住后固定；再钉一次生成新版本</span></div>
+      <div class="grid-cards" id="cards"></div>
+    </div>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="p0-fx.js"></script>
+  <script>
+    (async () => {
+      const { API, esc, MOD, toast, paintBadge } = window.POC;
+      await window.POC.init({ active: "board" });
+      const open = (rid) => `app.html?report=${encodeURIComponent(rid)}`;
+      const repPick = {};
+      let lastGroups = [], repCardFn = null;
+
+      async function paint() {
+        const b = await API.get("/api/board");
+        paintBadge(b.unread);
+        const lc = b.last_collect;
+        document.getElementById("repNote").textContent = lc
+          ? `最近采集 ${lc.started_at.slice(5, 16)}（${lc.trigger}，${lc.status}）` : "";
+        const groups = [];
+        b.reports.forEach((r) => {
+          let g = groups.find((x) => x.module === r.module);
+          if (!g) groups.push((g = { module: r.module, text: r.module_text, list: [] }));
+          g.list.push(r);
+        });
+        const repCard = (g) => {
+          const pick = repPick[g.module] || g.list[0].period;
+          const r = g.list.find((x) => x.period === pick) || g.list[0];
+          const win = r.win_from ? `统计窗口 ${esc(r.win_from.slice(0, 10))} 至 ${esc(r.win_to.slice(0, 10))}` : "";
+          return `<div class="card">
+          <div class="mod">${esc(g.text)}${r.skipped ? '<span class="tag skip">与上期相同</span>' : ""}</div>
+          <div class="per">${g.list.map((x) => `<button type="button" data-per="${esc(g.module)}|${esc(x.period)}" class="${x.period === r.period ? "on" : ""}">${esc(x.period_text)}</button>`).join("")}</div>
+          <h3>${esc(r.summary)}</h3>
+          <div class="nums">${Object.entries(r.counts).map(([k, v]) => `<b>${esc(k)} ${v}</b>`).join("")}</div>
+          <div class="meta">${win}${win ? " · " : ""}生成于 ${esc(r.created_at.slice(5, 16))} · ${esc(r.period_text)}已出 ${r.history} 期</div>
+          <a href="${open(r.report_id)}">打开${esc(r.period_text)} ›</a></div>`;
+        };
+        lastGroups = groups;
+        document.getElementById("reports").innerHTML = groups.length ? groups.map(repCard).join("")
+          : `<div class="empty">你的岗位没有政策监测或货源发现的查看权限，所以这里没有固定报告。</div>`;
+        repCardFn = repCard;
+
+        const unread = b.notices.filter((n) => !n.read_at).length;
+        document.getElementById("noteNote").textContent = b.notices.length ? `未读 ${unread} 条` : "";
+        document.getElementById("readAll").hidden = !unread;
+        document.getElementById("notices").innerHTML = b.notices.length ? b.notices.map((n) => `<div class="card${n.read_at ? "" : " unread"}">
+          <div class="mod">${esc(n.module_text)}${n.read_at ? "" : '<span class="tag new">未读</span>'}</div>
+          <h3>${esc(n.title)}</h3>
+          <ul>${n.items.slice(0, 5).map((i) => `<li>【${esc(i.change)}】${esc(i.title)}</li>`).join("")}${n.items.length > 5 ? `<li>…另 ${n.items.length - 5} 条</li>` : ""}</ul>
+          <div class="meta">推送于 ${esc(n.created_at.slice(5, 16))}</div>
+          <a href="${n.link ? esc(n.link) : open(n.report_id)}" data-read="${n.id}">${n.link ? "去处理 ›" : "打开报告 ›"}</a>${n.read_at ? "" : `<button type="button" class="lnk" data-mark="${n.id}">标为已读</button>`}</div>`).join("")
+          : `<div class="empty">暂无推送。在政策卡或商机卡上点「关注…」，或在结论下方点「我的关注词」添加。</div>`;
+
+        document.getElementById("cards").innerHTML = b.pins.length ? b.pins.map((p) => `<div class="card">
+          <div class="mod">${esc(p.module_text || MOD[p.module] || p.module)} · 第 ${p.version} 版${p.tag ? `<span class="tag test">${esc(p.tag)}</span>` : ""}</div>
+          <h3>${esc(p.conclusion)}</h3>
+          <div class="meta">来自任务「${esc(p.title)}」<br>依据 ${esc(p.rule_version)} · 钉于 ${esc(p.created_at)}</div>
+          <a href="app.html?task=${encodeURIComponent(p.task_id)}&turn=${p.turn_id}">回到对话这一轮 ›</a></div>`).join("")
+          : `<div class="empty">还没有钉住的结果。在工作台每轮下方点「钉到看板」。</div>`;
+      }
+
+      document.addEventListener("click", async (e) => {
+        const pb = e.target.closest("[data-per]");
+        if (pb) {
+          const [mod, per] = pb.dataset.per.split("|");
+          repPick[mod] = per;
+          document.getElementById("reports").innerHTML = lastGroups.map(repCardFn).join("");
+          return;
+        }
+        const m = e.target.closest("[data-mark]");
+        const r = e.target.closest("[data-read]");
+        if (m) { await API.post(`/api/notices/${m.dataset.mark}/read`); paint(); }
+        if (r) { API.post(`/api/notices/${r.dataset.read}/read`).catch(() => {}); }
+      });
+      document.getElementById("readAll").onclick = async () => { await API.post("/api/notices/all/read"); toast("已全部标为已读"); paint(); };
+      await paint();
+    })();
+  </script>
+</body>
+</html>

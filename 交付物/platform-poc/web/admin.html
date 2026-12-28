@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理中心 · 星港物流</title>
+  <link rel="stylesheet" href="p0-shell.css" />
+  <link rel="stylesheet" href="p0-fx.css" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="poc.css" />
+  <style>
+    body.glass { display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+    .page-main { flex:1; overflow:auto; padding:14px 18px; }
+    .page-title { color:#e8eef7; font-size:14px; margin:0 0 10px; font-weight:600; }
+    .tabs { display:flex; gap:6px; padding:0 0 12px; flex-wrap:wrap; }
+    .tabs button { border:0; background:rgba(255,255,255,.75); border-radius:999px; padding:8px 14px; cursor:pointer; font-size:13px; }
+    .tabs button.on { background:linear-gradient(135deg,var(--teal),#2ee6c9); font-weight:600; }
+    .pane { display:none; } .pane.on { display:block; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; }
+    .card h3 { margin:0 0 6px; font-size:15px; }
+    .card p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .row { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
+    .row input, .row select { border:1px solid var(--line); border-radius:8px; padding:7px 8px; font:inherit; font-size:13px; }
+    .row input.wide { flex:1; min-width:200px; }
+    .btn { border:0; border-radius:8px; padding:8px 12px; cursor:pointer; font-size:12px; font-weight:600; }
+    .btn.ok { background:var(--teal); } .btn.no { background:#fee2e2; color:#991b1b; } .btn.ghost { background:#f0f4f8; }
+    table.grid { background:#fff; border-radius:12px; overflow:hidden; }
+    .st { font-size:12px; padding:1px 8px; border-radius:999px; background:#eef2f6; }
+    .st.待审批 { background:#fef3c7; color:#92400e; } .st.已完成 { background:#dcfce7; color:#166534; }
+    .st.已驳回, .st.已作废, .st.执行失败 { background:#fee2e2; color:#991b1b; }
+    pre.detail { white-space:pre-wrap; word-break:break-all; font-size:11px; color:var(--muted); margin:0; max-width:520px; }
+  </style>
+</head>
+<body class="glass">
+  <div class="mock-banner"><span><strong>管理中心</strong> · 待批 · 审计 · 回放 · 数据源</span></div>
+  <div class="shell">
+    <div id="p0RailMount"></div>
+    <div class="page-main">
+      <div class="page-title">管理中心</div>
+      <div class="tabs" id="tabs">
+        <button type="button" class="on" data-tab="appr">待审批</button>
+        <button type="button" data-tab="audit">审计日志</button>
+        <button type="button" data-tab="replay">任务回放</button>
+        <button type="button" data-tab="src">数据源与规则</button>
+        <button type="button" data-tab="jobs">定时任务</button>
+        <button type="button" data-tab="drill">演练</button>
+      </div>
+      <section class="pane on" id="appr"></section>
+      <section class="pane" id="audit"></section>
+      <section class="pane" id="replay"></section>
+      <section class="pane" id="src"></section>
+      <section class="pane" id="jobs"></section>
+      <section class="pane" id="drill"></section>
+    </div>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script src="p0-fx.js"></script>
+  <script>
+    (async () => {
+      const { API, esc, toast } = window.POC;
+      const me = await window.POC.init({ active: "admin" });
+      const can = (p) => me.perms.includes(p);
+      const $ = (id) => document.getElementById(id);
+      document.querySelectorAll("#tabs button").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+          document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === b.dataset.tab));
+          LOAD[b.dataset.tab]();
+        };
+      });
+      const KIND = { "vehicle.writeback": "运输系统车辆信息回写", "match.delegate": "向承运商委派" };
+      const what = (s) => s.items
+        ? `${s.lane_name || ""} · ${s.cargo || ""} · ${s.due_from || ""} 至 ${s.due_to || ""}；` + s.items.map((x) => `${x.carrier} ${x.tons} 吨（参考单价 ${x.unit_price || "人工询价"}）`).join("；")
+        : Object.entries(s.fields || {}).map(([k, v]) => `${FIELD[k] || k} ${v || "空"}`).join("；");
+      const FIELD = { vin: "VIN", license_exp: "行驶证有效期", transport_exp: "道路运输证有效期", insure_exp: "交强险有效期" };
+
+      async function loadAppr() {
+        const rows = await API.get("/api/approvals");
+        const pend = rows.filter((r) => r.status === "待审批").length;
+        $("appr").innerHTML = `<div class="card"><p>待审批 <b>${pend}</b> 件。每件由卡上写的审批岗位处理，且不能是申请人本人；驳回须写意见；审批期间草稿被改动，审批单自动作废。</p></div>` +
+          (rows.length ? rows.map((r) => `<div class="card">
+            <h3>${esc(KIND[r.kind] || r.kind)} · ${esc(r.snapshot.plate || r.snapshot.lane_name || "")} <span class="st ${esc(r.status)}">${esc(r.status)}</span></h3>
+            <p>审批单 ${esc(r.ap_id)} · 申请人 ${esc(r.applicant_name)} · 审批岗位 ${esc(r.approver_role)} · 提交于 ${esc(r.created_at)}<br>
+            内容：${esc(what(r.snapshot))}<br>
+            ${r.opinion ? "意见：" + esc(r.opinion) + "<br>" : ""}${r.result ? "结果：" + esc(r.result) : ""}</p>
+            ${r.status === "待审批" ? `<div class="row"><input class="wide" placeholder="审批意见（驳回必填）" data-op="${r.ap_id}" />
+              <button class="btn ok" data-dec="${r.ap_id}" data-ok="1">批准</button><button class="btn no" data-dec="${r.ap_id}" data-ok="0">驳回</button>
+              <a class="btn ghost" href="app.html?task=${encodeURIComponent(r.task_id)}">打开会话</a></div>` : ""}</div>`).join("")
+          : `<div class="card"><p>暂无审批单。车管岗提交「运输系统回写申请」、经营岗提交「向承运商委派」后出现在这里。</p></div>`);
+        document.querySelectorAll("[data-dec]").forEach((b) => {
+          b.onclick = async () => {
+            try {
+              const r = await API.post(`/api/approvals/${b.dataset.dec}/decide`, { approve: b.dataset.ok === "1", opinion: document.querySelector(`[data-op="${b.dataset.dec}"]`).value });
+              toast(r.summary || r.status);
+            } catch (e) { toast(e.message, "bad"); }
+            loadAppr();
+          };
+        });
+      }
+
+      async function loadAudit() {
+        try {
+          const rows = await API.get("/api/audit");
+          $("audit").innerHTML = `<div class="card"><p>审计只追加：数据库层禁止修改和删除。最近 ${rows.length} 条。</p></div>
+            <table class="grid"><thead><tr><th>时间</th><th>谁</th><th>动作</th><th>对象</th><th>任务</th><th>详情</th></tr></thead><tbody>
+            ${rows.map((r) => `<tr><td>${esc(r.at.slice(5))}</td><td>${esc(r.user_name)}</td><td>${esc(r.action_text)}</td><td>${esc(r.target)}</td>
+              <td>${r.task_id ? `<a href="#" data-rp="${esc(r.task_id)}">${esc(r.task_id)}</a>` : ""}</td><td><pre class="detail">${esc(r.detail)}</pre></td></tr>`).join("")}</tbody></table>`;
+          document.querySelectorAll("[data-rp]").forEach((a) => { a.onclick = (e) => { e.preventDefault(); openReplay(a.dataset.rp); }; });
+        } catch (e) { $("audit").innerHTML = `<div class="card"><p>${esc(e.message)}</p></div>`; }
+      }
+
+      async function openReplay(tid) {
+        document.querySelector('[data-tab="replay"]').click();
+        await loadReplay(tid);
+      }
+
+      async function loadReplay(tid) {
+        const box = $("replay");
+        if (!tid) {
+          box.innerHTML = `<div class="card"><p>输入任务编号回放全过程（问题、执行步骤、结论、草稿、审计）；也可以在审计日志里点任务编号。</p>
+            <div class="row"><input class="wide" id="rpId" placeholder="TASK-…" /><button class="btn ok" id="rpGo">回放</button></div></div>`;
+          $("rpGo").onclick = () => loadReplay($("rpId").value.trim());
+          return;
+        }
+        try {
+          const r = await API.get(`/api/replay/${encodeURIComponent(tid)}`);
+          box.innerHTML = `<div class="card"><h3>${esc(r.session.task.title)} · ${esc(tid)}</h3><p>发起人 ${esc(r.session.task.user_name)} · ${esc(r.session.task.created_at)}</p></div>` +
+            r.session.turns.map((t) => `<div class="card"><h3>第 ${t.seq} 轮 · ${esc(t.question)}</h3>
+              <p>${t.trace.map((s) => `${esc(s.step)}：${esc(s.detail)}`).join(" → ")}</p>
+              <p><b>${esc(t.envelope ? t.envelope.conclusion : "")}</b></p>
+              <p>用时 ${t.elapsed_ms} 毫秒 · 下钻 ${t.expansions.length} 次 · ${esc(t.at)}</p></div>`).join("") +
+            `<div class="card"><h3>草稿</h3><p>${r.drafts.map((d) => `${esc(d.draft_id)} ${esc(d.kind_text)} · ${esc(d.level)} · ${esc(d.status)} · 指纹 ${esc(d.fingerprint.slice(0, 12))}`).join("<br>") || "无"}</p></div>
+            <div class="card"><h3>审计</h3><p>${r.audit.map((a) => `${esc(a.at.slice(5))} ${esc(a.user_name)} ${esc(a.action_text)} ${esc(a.target)}`).join("<br>")}</p></div>`;
+        } catch (e) { toast(e.message, "bad"); }
+      }
+
+      async function loadSrc() {
+        const [s, rules] = await Promise.all([API.get("/api/admin/sources"), API.get("/api/admin/rules")]);
+        const st = s.adapters[0].stats;
+        $("src").innerHTML = `
+          ${s.adapters.map((a) => `<div class="card"><h3>${esc(a.name)}</h3><p>${esc(a.label)}</p></div>`).join("")}
+          <div class="card"><h3>运输系统当前数据</h3><p>${esc(Object.entries(st).map(([k, v]) => `${k} ${v}`).join(" · "))}</p></div>
+          <div class="card"><h3>外部写入开关</h3><p>关闭后，审批通过的回写停在「待执行」，不写运输系统。当前：<b>${s.external_write_on ? "开" : "关"}</b></p>
+            <div class="row"><button class="btn ${s.external_write_on ? "no" : "ok"}" id="sw">${s.external_write_on ? "关闭外部写入" : "打开外部写入"}</button></div></div>
+          <div class="card"><h3>回单规则版本</h3><p>${rules.map((r) => `${esc(r.version)} · 可确认线 ${Number(r.confirm_line).toFixed(2)} · ${esc(r.reason)} · ${esc(r.created_by)} ${esc(r.created_at)}`).join("<br>")}</p></div>
+          <div class="card"><h3>阈值配置</h3><p>${esc(Object.entries(s.config || {}).map(([k, v]) => `${k}=${v}`).join(" · "))}</p></div>`;
+        $("sw").onclick = async () => {
+          try { await API.post("/api/admin/switch", { on: !s.external_write_on }); loadSrc(); } catch (e) { toast(e.message, "bad"); }
+        };
+      }
+
+      async function loadDrill() {
+        const docs = await API.get("/api/admin/docs");
+        $("drill").innerHTML = `<div class="card"><h3>改识别原始分，看结论是否跟着变</h3>
+          <p>把某张单某个字段的识别原始分改掉，回到工作台重新问「今天回单批次」，档位和计数由规则引擎重算。改动记审计。</p>
+          <div class="row"><select id="dDoc">${docs.map((d) => `<option value="${esc(d.doc_id)}">${esc(d.doc_id)} · ${esc(d.kind)} · ${esc(d.plate || d.hint_plate || "车牌未识别")} · 净重原始分 ${d.raw.net}</option>`).join("")}</select>
+          <select id="dField">${["net", "gross", "tare", "plate", "no", "at"].map((f) => `<option>${f}</option>`).join("")}</select>
+          <input id="dScore" value="0.85" style="width:80px" /><button class="btn ok" id="dGo">改分</button></div></div>
+          <div class="card"><h3>恢复初始数据</h3><p>旧库归档为备份文件后重新灌入初始数据（含审计重建）。</p>
+          <div class="row"><button class="btn no" id="dReset">恢复初始数据</button></div></div>`;
+        $("dGo").onclick = async () => {
+          try {
+            const r = await API.post("/api/admin/score", { doc_id: $("dDoc").value, field: $("dField").value, score: $("dScore").value });
+            toast(`${r.doc_id} ${r.field}：${r.from} → ${r.to}。回工作台重新问批次即可看到变化`);
+            loadDrill();
+          } catch (e) { toast(e.message, "bad"); }
+        };
+        $("dReset").onclick = async () => {
+          if (!confirm("恢复初始数据？当前库会先归档备份。")) return;
+          await API.post("/api/admin/reset");
+          toast("已恢复初始数据");
+          location.reload();
+        };
+      }
+      async function loadJobs() {
+        let j;
+        try { j = await API.get("/api/admin/jobs"); } catch (e) { $("jobs").innerHTML = `<div class="card"><p>${esc(e.message)}</p></div>`; return; }
+        const MODN = { policy: "政策监测", lead: "货源发现" };
+        $("jobs").innerHTML = `<div class="card"><h3>定时任务 ${j.scheduler_on ? "· 运行中" : "· 未启动"}${j.running ? ` · 正在跑「${esc(j.running)}」` : ""}</h3>
+            <p>${j.jobs.map((x) => `<b>${esc(x.name)}</b>（${esc(x.when)}）${x.last ? ` · 上次 ${esc((x.last.at || "").slice(5, 16))} ${x.last.ok ? "成功" : "失败：" + esc(x.last.msg || "")}` : ""}`).join("<br>")}</p>
+            <div class="row">${can("rule.view") ? `<button class="btn ok" data-job="collect">立即采集 + 出日报</button><button class="btn ghost" data-job="weekly">出周报</button><button class="btn ghost" data-job="monthly">出月报</button>` : "<span>运行定时任务需管理岗权限</span>"}</div>
+            <p>采集遵守：先查 robots、只采白名单公开网站、同站间隔 ≥4 秒、单源失败不影响其他源；未见禁止不等于取得商用授权，正式上线前须走数据授权。</p></div>
+          <div class="card"><h3>公开信息源（${j.sources.length} 个）</h3><p>${j.sources.map((s) => `${esc(s.id)} · ${esc(MODN[s.module])} · ${esc(s.name)} · ${esc(s.level)}<br><span style="color:var(--faint)">${esc(s.url)}</span>`).join("<br>")}</p></div>
+          <div class="card"><h3>采集记录</h3><table class="grid"><thead><tr><th>时间</th><th>触发</th><th>结果</th><th>各源</th><th>入库</th></tr></thead><tbody>
+            ${j.runs.map((r) => `<tr><td>${esc(r.started_at.slice(5, 16))}</td><td>${esc(r.trigger)}</td><td>${esc(r.status)}</td>
+              <td>${r.sources.map((s) => `${esc(s.name)}：${s.ok ? `正常 ${s.n} 条` : "失败（" + esc(s.msg) + "）"}`).join("<br>") || "—"}</td>
+              <td>${Object.entries(r.counts).map(([m, c]) => `${esc(MODN[m] || m)}：${c.skipped ? esc(c.skipped) : `采到 ${c.collected}、新变化 ${c.events}、存量基线 ${c.baseline}、快照共 ${c.total}`}`).join("<br>") || "—"}</td></tr>`).join("")}</tbody></table></div>
+          <div class="card"><h3>固定报告</h3><p>${j.reports.map((r) => `${esc(r.created_at.slice(5, 16))} · ${esc(r.module_text)}${esc(r.period_text)} · ${esc(r.summary)} · <a href="app.html?report=${encodeURIComponent(r.report_id)}">打开</a>`).join("<br>")}</p></div>`;
+        document.querySelectorAll("[data-job]").forEach((b) => {
+          b.onclick = async () => {
+            b.disabled = true;
+            toast(b.dataset.job === "collect" ? "正在采集公开网站（同站间隔 4 秒，约 1 分钟）…" : "正在生成报告…");
+            try {
+              const r = await API.post(`/api/admin/jobs/${b.dataset.job}`);
+              toast(r.ok ? `完成，用时 ${r.seconds} 秒` : r.msg, r.ok ? "" : "bad");
+            } catch (e) { toast(e.message, "bad"); }
+            loadJobs();
+          };
+        });
+      }
+      const LOAD = { appr: loadAppr, audit: loadAudit, replay: () => loadReplay(), src: loadSrc, jobs: loadJobs, drill: loadDrill };
+      loadAppr();
+    })();
+  </script>
+</body>
+</html>

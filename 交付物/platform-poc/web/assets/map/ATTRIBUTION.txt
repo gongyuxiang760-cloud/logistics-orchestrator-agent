@@ -1,0 +1,10 @@
+Esri World Street Map 底图瓦片署名与使用说明
+
+本地缓存目录：web/assets/map/tiles/（8–11 级，325 张 256×256 JPEG）
+底图来源：Esri World Street Map（ArcGIS Online 公开瓦片服务）
+署名（页面右下角常驻显示）：© Esri, HERE, Garmin, © OpenStreetMap contributors
+
+使用条款参考 Esri 公开服务条款与 OpenStreetMap 数据署名要求：
+- 页面展示须保留 Esri 与 OpenStreetMap contributors 署名，不得去除或遮挡；
+- 仅用于本项目 POC 演示与内部评审；对外发布或商用前请按 Esri / 高德 / 天地图正式授权与配额要求接入；
+- 路线几何来自 OSRM 开放路网服务（server/fixtures/routes_demo.json），仅供路线示意，不替代实际调度导航。

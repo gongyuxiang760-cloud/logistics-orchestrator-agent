@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>运输系统（模拟） · 磅单信息明细 · 应付账单</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; font:13px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color:#1f2d3d; background:#f0f2f5; }
+    header { display:flex; align-items:center; gap:16px; background:#1f3a5f; color:#fff; padding:0 18px; height:46px; }
+    header b { font-size:15px; }
+    header .tag { font-size:11px; background:#f59e0b; color:#1f2d3d; border-radius:4px; padding:1px 6px; }
+    header .who { margin-left:auto; display:flex; gap:8px; align-items:center; font-size:12px; }
+    header select { font:inherit; padding:3px 6px; border-radius:4px; border:0; }
+    nav { display:flex; gap:2px; background:#fff; border-bottom:1px solid #dcdfe6; padding:0 18px; }
+    nav a { padding:10px 16px; color:#606266; text-decoration:none; border-bottom:2px solid transparent; }
+    nav a.on { color:#1f6feb; border-bottom-color:#1f6feb; font-weight:600; }
+    main { padding:14px 18px 40px; }
+    .bar { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .bar h2 { margin:0; font-size:14px; }
+    .bar .hint { color:#909399; font-size:12px; }
+    .bar button, td button { font:inherit; font-size:12px; padding:4px 10px; border-radius:4px; border:1px solid #1f6feb; background:#1f6feb; color:#fff; cursor:pointer; }
+    td button.plain, .bar button.plain { background:#fff; color:#1f6feb; }
+    td button.warn { border-color:#e6a23c; background:#fff; color:#b45309; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #ebeef5; }
+    th, td { border-bottom:1px solid #ebeef5; padding:7px 8px; text-align:left; vertical-align:top; white-space:nowrap; }
+    th { background:#f5f7fa; color:#606266; font-weight:600; font-size:12px; }
+    td.wrap { white-space:normal; min-width:160px; }
+    .thumbs img { height:46px; border:1px solid #dcdfe6; border-radius:3px; margin-right:4px; cursor:zoom-in; }
+    .ok { color:#16a34a; } .bad { color:#dc2626; } .muted { color:#909399; font-size:12px; }
+    .st { display:inline-block; padding:0 8px; border-radius:10px; font-size:12px; background:#eef2f6; }
+    .st.已确认 { background:#dcfce7; color:#166534; } .st.已驳回 { background:#fee2e2; color:#991b1b; }
+    .st.待对方确认, .st.待发送, .st.待生成 { background:#fef3c7; color:#92400e; }
+    .panel { background:#fff; border:1px solid #ebeef5; padding:12px 14px; margin-bottom:12px; }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2d3d; color:#fff; padding:8px 16px; border-radius:6px; display:none; }
+    .toast.bad { background:#b91c1c; }
+    .zoom { position:fixed; inset:0; background:rgba(0,0,0,.75); display:none; align-items:center; justify-content:center; z-index:9; }
+    .zoom img { max-width:92vw; max-height:92vh; background:#fff; }
+    section[hidden] { display:none; }
+    main section { overflow-x:auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>运输系统</b><span class="tag">模拟页 · 字段按运输系统「回单上传 / 磅单信息明细 / 应付账单」</span>
+    <div class="who">当前账号 <select id="who"></select></div>
+  </header>
+  <nav>
+    <a href="#waybills" data-tab="waybills">运单管理</a>
+    <a href="#weigh" data-tab="weigh">磅单信息明细</a>
+    <a href="#bills" data-tab="bills">财务对账 · 应付账单</a>
+    <a href="#orders" data-tab="orders">订单与委派</a>
+  </nav>
+  <main>
+    <section id="tab-waybills" hidden>
+      <div class="bar"><h2>运单（运输中 / 已回单）</h2><span class="hint">智能体写入回单后，运单状态变为「已回单」，并在磅单信息明细多一行</span></div>
+      <table id="tblWaybills"></table>
+    </section>
+    <section id="tab-weigh" hidden>
+      <div class="bar"><h2>磅单信息明细</h2><span class="hint">数据来源为「磅单录入智能体」的行，须由写入人以外的人对照照片核对</span></div>
+      <table id="tblWeigh"></table>
+    </section>
+    <section id="tab-bills" hidden>
+      <div class="panel" id="pending"></div>
+      <div class="bar"><h2>应付账单</h2><span class="hint">导入对账数据 → 生成账单 → 发送 → 承运商确认（或驳回）</span></div>
+      <table id="tblBills"></table>
+    </section>
+    <section id="tab-orders" hidden>
+      <div class="bar"><h2>订单与委派</h2><span class="hint">星港物流 Agent 车货匹配的委派经运营负责人审批后在这里建单，建单后读回核对</span></div>
+      <table id="tblOrders"></table>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="zoom" id="zoom"><img alt="" /></div>
+  <script src="poc-shell.js"></script>
+  <script>
+  (function () {
+    const { API, esc } = window.POC;
+    const $ = (id) => document.getElementById(id);
+    const toast = (m, bad) => { const t = $("toast"); t.textContent = m; t.className = "toast" + (bad ? " bad" : ""); t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => { t.style.display = "none"; }, 3600); };
+    let me = null;
+
+    async function who() {
+      const [m, users] = await Promise.all([API.get("/api/me"), API.get("/api/users")]);
+      me = m;
+      $("who").innerHTML = users.map((u) => `<option value="${u.id}"${u.id === m.id ? " selected" : ""}>${esc(u.name)} · ${esc(u.role)}（${esc(u.org)}）</option>`).join("");
+      $("who").onchange = async () => { await API.post("/api/login", { uid: $("who").value }); location.reload(); };
+    }
+
+    function tab() {
+      const k = (location.hash || "#weigh").slice(1);
+      document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.tab === k));
+      document.querySelectorAll("main section").forEach((s) => { s.hidden = s.id !== `tab-${k}`; });
+      ({ waybills: loadWaybills, weigh: loadWeigh, bills: loadBills, orders: loadOrders }[k] || loadWeigh)().catch((e) => toast(e.message, 1));
+    }
+
+    async function loadOrders() {
+      const rows = await API.get("/api/tms/orders");
+      $("tblOrders").innerHTML = `<tr><th>订单号</th><th>项目</th><th>承运商</th><th>总量（吨）</th><th>已派</th><th>余量</th><th>起止</th><th>来源</th></tr>` +
+        (rows.map((r) => `<tr><td>${esc(r.order_no)}</td><td>${esc(r.project)}</td><td>${esc(r.carrier)}</td><td>${esc(r.total_t)}</td>
+          <td>${esc(r.assigned_t)}</td><td>${esc(r.remain_t)}</td><td>${esc(r.due_from)} 至 ${esc(r.due_to)}</td>
+          <td>${r.draft_id ? `<span class="st">委派</span> 参考单价 ${esc(r.unit_price)} · 审批单 ${esc(r.ap_id)}` : '<span class="muted">—</span>'}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">没有订单</td></tr>`);
+    }
+
+    async function loadWaybills() {
+      const rows = await API.get("/api/tms/waybills");
+      $("tblWaybills").innerHTML = `<tr><th>运单编号</th><th>车牌号</th><th>司机</th><th>订单</th><th>开始时间</th><th>状态</th><th>磅单信息明细</th></tr>` +
+        (rows.map((r) => `<tr><td>${esc(r.waybill_no)}</td><td>${esc(r.plate)}</td><td>${esc(r.driver)}</td><td>${esc(r.order_no)}</td>
+          <td>${esc((r.start_at || "").slice(0, 16))}</td><td><span class="st">${esc(r.status)}</span></td>
+          <td>${r.weigh_rows ? `<a href="#weigh">${r.weigh_rows} 行</a>` : '<span class="muted">—</span>'}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">没有运单</td></tr>`);
+    }
+
+    async function loadWeigh() {
+      const data = await API.get("/api/tms/weigh");
+      const head = data.columns.map((c) => `<th>${esc(c)}</th>`).join("") + "<th>人工核对</th>";
+      const body = data.rows.map((r) => {
+        const ph = r.photos.map((p) => `<img src="${esc(p)}" alt="磅单照片" data-zoom="${esc(p)}" />`).join("");
+        const c = r.check;
+        const open = !c || c.result === "待再核对";
+        const chk = !open ? `<span class="${c.result === "核对无误" ? "ok" : "bad"}">${esc(c.result)}</span><div class="muted">${esc(c.by_name)} ${esc(c.at.slice(5, 16))}${c.note ? "：" + esc(c.note) : ""}</div>`
+          : (r.operator === me.id ? `<span class="muted">${c ? "已重新写入，待他人再核对（你是写入人）" : "待他人核对（你是写入人）"}</span>`
+            : `${c ? `<div class="muted">已重新写入，请再核对</div>` : ""}<button data-ok="${r.id}">核对无误</button> <button class="warn" data-diff="${r.id}">有出入</button>`);
+        return `<tr><td>${esc(r.waybill_no)}<div class="muted">${esc(r.wb_status || "")}</div></td><td class="wrap">${esc(r.site || "")}</td><td>${esc(r.scale_no || "")}</td>
+          <td>${esc(r.weigh_no)}</td><td>${esc(r.plate)}</td><td class="thumbs">${ph}</td><td>${r.tare_t.toFixed(2)}</td><td>${esc((r.tare_at || "").slice(0, 16))}</td>
+          <td>${r.gross_t.toFixed(2)}</td><td>${esc((r.gross_at || "").slice(0, 16))}</td><td><b>${r.net_t.toFixed(2)}</b></td>
+          <td>${esc(r.operator_name)}</td><td>${esc(r.op_at.slice(5, 16))}</td><td class="wrap">${esc(r.source)}</td><td class="wrap">${chk}</td></tr>`;
+      }).join("") || `<tr><td colspan="${data.columns.length + 1}" class="muted">还没有写入。回单员在星港物流 Agent 里复核并确认后，这里会多一行。</td></tr>`;
+      $("tblWeigh").innerHTML = `<tr>${head}</tr>${body}`;
+    }
+
+    async function check(id, result) {
+      let note = "";
+      if (result === "有出入") {
+        note = prompt("哪一项和照片不一致？（必填）") || "";
+        if (!note.trim()) return;
+      }
+      try { await API.post(`/api/tms/weigh/${id}/check`, { result, note }); toast(`已记录：${result}`); loadWeigh(); }
+      catch (e) { toast(e.message, 1); }
+    }
+
+    async function loadBills() {
+      const data = await API.get("/api/tms/bills");
+      const p = data.pending;
+      $("pending").innerHTML = /承运商/.test(me.role) ? `<span class="muted">这里是发给${esc(me.org)}的应付账单：核对行数、吨数、金额后确认；有出入点「驳回」并写明原因。</span>` : p
+        ? `<b>有一份待导入的对账数据</b>：${esc(p.carrier)} · ${esc(p.project)} · ${esc(p.period)}，${p.rows} 行，${p.tons.toFixed(2)} 吨，含税 ${p.incl.toFixed(2)} 元
+           <div class="muted">文件 ${esc(p.path.split("/").pop())}（星港物流 Agent 对账复核锁定后生成）</div>
+           <div style="margin-top:8px"><button id="btnImport">导入对账数据</button></div>`
+        : `<span class="muted">没有待导入的对账数据。先在星港物流 Agent 里对账、换人复核锁定、生成导入文件。</span>`;
+      if (p) $("btnImport").onclick = () => step(null, "import");
+      const mine = (b) => /承运商/.test(me.role) && b.carrier.includes(me.org);
+      $("tblBills").innerHTML = `<tr><th>账单号</th><th>承运商</th><th>项目</th><th>账期</th><th>行数</th><th>吨数</th><th>含税金额（元）</th><th>状态</th><th>经办</th><th>操作</th></tr>` +
+        (data.bills.map((b) => {
+          const ops = [];
+          if (b.status === "待生成") ops.push(`<button data-step="生成账单" data-no="${esc(b.bill_no)}">生成账单</button>`);
+          if (b.status === "待发送") ops.push(`<button data-step="发送" data-no="${esc(b.bill_no)}">发送给承运商</button>`);
+          if (b.status === "待对方确认") ops.push(mine(b)
+            ? `<button data-step="确认" data-no="${esc(b.bill_no)}">确认</button> <button class="warn" data-step="驳回" data-no="${esc(b.bill_no)}">驳回</button>`
+            : `<span class="muted">等${esc(b.carrier)}确认（切到该承运商账号可操作）</span>`);
+          const trail = [["导入", b.imported_at], ["生成", b.generated_at], ["发送", b.sent_at], [b.status === "已驳回" ? "驳回" : "确认", b.decided_at]]
+            .filter(([, t]) => t).map(([k, t]) => `${k} ${t.slice(5, 16)}`).join(" · ");
+          return `<tr><td>${esc(b.bill_no)}</td><td>${esc(b.carrier)}</td><td class="wrap">${esc(b.project)}</td><td>${esc(b.period)}</td><td>${b.rows}</td>
+            <td>${b.tons.toFixed(2)}</td><td>${b.amount.toFixed(2)}</td><td><span class="st ${esc(b.status)}">${esc(b.status)}</span>${b.opinion ? `<div class="muted">${esc(b.opinion)}</div>` : ""}</td>
+            <td class="wrap muted">${trail}</td><td>${ops.join(" ") || '<span class="muted">—</span>'}</td></tr>`;
+        }).join("") || `<tr><td colspan="10" class="muted">还没有账单</td></tr>`);
+    }
+
+    async function step(no, s) {
+      try {
+        if (s === "import") { const r = await API.post("/api/tms/bills/import", {}); toast(`已导入，生成账单 ${r.bill_no}（待生成）`); }
+        else {
+          let opinion = "";
+          if (s === "驳回") { opinion = prompt("驳回原因（必填）") || ""; if (!opinion.trim()) return; }
+          const r = await API.post(`/api/tms/bills/${encodeURIComponent(no)}/${encodeURIComponent(s)}`, { opinion });
+          toast(`${r.bill_no}：${r.status}`);
+        }
+        loadBills();
+      } catch (e) { toast(e.message, 1); }
+    }
+
+    document.addEventListener("click", (e) => {
+      const z = e.target.closest("[data-zoom]");
+      if (z) { $("zoom").querySelector("img").src = z.dataset.zoom; $("zoom").style.display = "flex"; return; }
+      if (e.target.closest("#zoom")) { $("zoom").style.display = "none"; return; }
+      const ok = e.target.closest("[data-ok]"); if (ok) return check(ok.dataset.ok, "核对无误");
+      const df = e.target.closest("[data-diff]"); if (df) return check(df.dataset.diff, "有出入");
+      const st = e.target.closest("[data-step]"); if (st) return step(st.dataset.no, st.dataset.step);
+    });
+    window.addEventListener("hashchange", tab);
+    who().then(tab).catch((e) => toast(e.message, 1));
+  })();
+  </script>
+</body>
+</html>

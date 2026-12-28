@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>运输系统小程序（模拟） · 回单上传</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.5 -apple-system, "PingFang SC", sans-serif; color:#1f2d3d; background:#e9edf2; }
+    .phone { max-width:420px; min-height:100vh; margin:0 auto; background:#f5f6f8; }
+    header { background:#1f6feb; color:#fff; padding:14px 16px 12px; }
+    header b { font-size:16px; } header small { display:block; opacity:.85; font-size:12px; }
+    .card { background:#fff; margin:10px; border-radius:10px; padding:12px 14px; }
+    .card h4 { margin:0 0 8px; font-size:14px; }
+    select, button { font:inherit; width:100%; padding:10px; border-radius:8px; border:1px solid #d0d7de; background:#fff; }
+    button.main { background:#1f6feb; color:#fff; border:0; font-weight:600; margin-top:10px; }
+    button:disabled { opacity:.5; }
+    .kv { font-size:13px; color:#555; margin-top:8px; }
+    .pick { border:2px dashed #9db8e8; border-radius:10px; padding:18px; text-align:center; color:#1f6feb; margin-top:6px; cursor:pointer; }
+    .previews img { height:64px; margin:6px 6px 0 0; border-radius:6px; border:1px solid #ddd; }
+    .row { padding:8px 0; border-bottom:1px solid #f0f0f0; font-size:13px; }
+    .row:last-child { border:0; }
+    .muted { color:#8a94a0; font-size:12px; }
+    .msg { margin-top:10px; font-size:13px; }
+    .msg.ok { color:#15803d; } .msg.bad { color:#b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header><b>回单上传</b><small>运输系统小程序（模拟）· 上传后由磅单录入智能体识别，回单员复核</small></header>
+    <div class="card">
+      <h4>我的车</h4>
+      <select id="plate"></select>
+      <div class="kv" id="wb"></div>
+    </div>
+    <div class="card">
+      <h4>拍磅单</h4>
+      <div class="muted">装货单、卸货单都要传；三联单拍全，字和数字要清楚。</div>
+      <div class="pick" id="pick">点这里拍照或选图片</div>
+      <input type="file" id="file" accept="image/*" capture="environment" multiple hidden />
+      <div class="previews" id="pv"></div>
+      <button class="main" id="go" disabled>上传</button>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="card">
+      <h4>我上传过的</h4>
+      <div id="mine"><span class="muted">—</span></div>
+    </div>
+  </div>
+  <script src="poc-shell.js"></script>
+  <script>
+  (function () {
+    const { API, esc } = window.POC;
+    const $ = (id) => document.getElementById(id);
+    let cars = [], files = [];
+
+    async function loadCars() {
+      cars = await API.get("/api/driver/vehicles");
+      const seen = new Set();
+      cars = cars.filter((c) => !seen.has(c.plate) && seen.add(c.plate));
+      $("plate").innerHTML = cars.map((c) => `<option value="${esc(c.plate)}">${esc(c.plate)} · ${esc(c.driver)}</option>`).join("");
+      showCar();
+    }
+    function showCar() {
+      const c = cars.find((x) => x.plate === $("plate").value);
+      $("wb").innerHTML = c && c.waybill_no ? `当前运单 ${esc(c.waybill_no)}（${esc(c.status)}，${esc((c.start_at || "").slice(5, 16))} 开始）· ${esc(c.carrier)}`
+        : `<span class="muted">${c ? esc(c.carrier) + " · " : ""}没有运输中的运单</span>`;
+      loadMine();
+    }
+    async function loadMine() {
+      const rows = await API.get(`/api/driver/uploads?plate=${encodeURIComponent($("plate").value)}`);
+      $("mine").innerHTML = rows.length ? rows.map((r) => `<div class="row">${esc(r.name)}<div class="muted">${esc(r.at.slice(5, 16))} · ${r.docs ? `认出 ${r.docs} 张单据，等回单员复核` : "没认出单据，回单员会看图处理"}</div></div>`).join("")
+        : `<span class="muted">还没有上传</span>`;
+    }
+    const read = (f) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok({ name: f.name, data: r.result }); r.readAsDataURL(f); });
+
+    $("plate").onchange = showCar;
+    $("pick").onclick = () => $("file").click();
+    $("file").onchange = async (e) => {
+      files = await Promise.all([...e.target.files].map(read));
+      $("pv").innerHTML = files.map((f) => `<img src="${f.data}" alt="${esc(f.name)}" />`).join("");
+      $("go").disabled = !files.length;
+      $("msg").textContent = "";
+    };
+    $("go").onclick = async () => {
+      $("go").disabled = true;
+      $("msg").className = "msg";
+      $("msg").textContent = "上传中，正在识别…";
+      try {
+        const r = await API.post("/api/intake/miniapp", { plate: $("plate").value, files });
+        $("msg").className = "msg ok";
+        $("msg").textContent = `已上传 ${r.files} 张，认出 ${r.docs} 张单据。回单员会收到通知并复核。`;
+        files = [];
+        $("pv").innerHTML = "";
+        loadMine();
+      } catch (err) {
+        $("msg").className = "msg bad";
+        $("msg").textContent = err.message;
+        $("go").disabled = false;
+      }
+    };
+    loadCars().catch((e) => { $("msg").className = "msg bad"; $("msg").textContent = e.message; });
+  })();
+  </script>
+</body>
+</html>
